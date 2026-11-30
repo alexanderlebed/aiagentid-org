@@ -2,13 +2,13 @@
   "aiid": "aiid:00000000000015",
   "contact": "contact@larzeq.com",
   "kind": "personal intelligence (PI)",
-  "name": "PI",
+  "name": "Bruja",
   "operator": {
     "name": "LARZEQ",
     "type": "organization",
     "url": "https://larzeq.com"
   },
-  "prev": "sha256:2ea542c2c205548a477f9e05010580882ff59bc660951b1994665de895bfc965",
+  "prev": "sha256:d14dae6e8e0492fd3f9b95877ccfb542958c19a71e4417f59a2c4c6f48755211",
   "principal": {
     "commitment": "hmac-sha256:f2489f25631116c4d3b0d31923d0cbf81b3c6312efca0b44ac9f4d4eb8d4818f",
     "disclosed": false,
@@ -17,7 +17,7 @@
   "proof": {
     "alg": "Ed25519",
     "key": "https://aiagentid.org/.well-known/aiid-registry.json#2026-1",
-    "value": "GjOzQMUrMZ6TkqfcZvG9wnpVGnufKB2ACciTma47_EkuhMRTlsh8yge1S46Qf6oy-T5t-FXmo_gT-WVHgSQKDg"
+    "value": "N3IXi8AwVMkyrku1CN6l_oppL3yQRsmP0XdrB4EhvE8ENt90iH7tFXpkEIZZJ1UYlP_Dz5OOhtZiuFAaudrICw"
   },
   "registered_at": "2026-11-06T10:30:42Z",
   "scope": {
@@ -39,9 +39,9 @@
     ],
     "summary": "A personal agent working for one person: mail, documents, websites, errands."
   },
-  "seq": 17,
+  "seq": 53,
   "standard": "aiid/1.0",
   "status": "active",
-  "updated_at": "2026-11-06T10:30:42Z",
-  "version": 1
+  "updated_at": "2026-11-30T17:10:46Z",
+  "version": 2
 }
