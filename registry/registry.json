@@ -1,9 +1,9 @@
 {
   "standard": "aiid/1.0",
   "registry": "https://aiagentid.org",
-  "count": 47,
-  "entries": 66,
-  "head": "sha256:5803288a400dbf14846145e6b96e297bd2d0313c058b96215cb51112a0297313",
+  "count": 48,
+  "entries": 67,
+  "head": "sha256:6fe48dc268222415417c8ac1972f2d3eda15a18124e5f1c983495f68821eeb45",
   "keys": "https://aiagentid.org/.well-known/aiid-registry.json",
   "records": [
     {
@@ -381,6 +381,14 @@
       "status": "active",
       "registered_at": "2026-12-01T09:00:43Z",
       "url": "https://aiagentid.org/registry/v1/00000000000047.json"
+    },
+    {
+      "aiid": "aiid:00000000000048",
+      "name": "ZEQ",
+      "kind": "personal intelligence (PI)",
+      "status": "active",
+      "registered_at": "2026-12-01T09:20:47Z",
+      "url": "https://aiagentid.org/registry/v1/00000000000048.json"
     }
   ]
 }
