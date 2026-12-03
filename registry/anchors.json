@@ -744,5 +744,15 @@
     "via": "OpenTimestamps",
     "stamped_at": "2026-12-03T16:50:44Z",
     "status": "pending"
+  },
+  {
+    "entries": 87,
+    "head": "sha256:d8964350a90667a5c13115f0a6aab8f78f5d7b1574ebb02dd5f8fce3451ecc59",
+    "text": "anchors/000087.txt",
+    "proof": "anchors/000087.txt.ots",
+    "network": "Bitcoin",
+    "via": "OpenTimestamps",
+    "stamped_at": "2026-12-03T17:30:52Z",
+    "status": "pending"
   }
 ]
