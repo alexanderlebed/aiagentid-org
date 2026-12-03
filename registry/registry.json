@@ -1,9 +1,9 @@
 {
   "standard": "aiid/1.0",
   "registry": "https://aiagentid.org",
-  "count": 70,
-  "entries": 89,
-  "head": "sha256:5fb24bb0fbcc2ff0f63c7828a5099c526baa2f6fca5531da7f543db58f989e6f",
+  "count": 72,
+  "entries": 92,
+  "head": "sha256:b8f17cdc4816676f6712371f08b47f8f4cf925637fa28cc59bdbd9edf9088870",
   "keys": "https://aiagentid.org/.well-known/aiid-registry.json",
   "records": [
     {
@@ -360,7 +360,7 @@
     },
     {
       "aiid": "aiid:00000000000045",
-      "name": "ZEQ",
+      "name": "Tomek-test",
       "kind": "personal intelligence (PI)",
       "status": "active",
       "registered_at": "2026-12-01T00:50:45Z",
@@ -565,6 +565,22 @@
       "status": "active",
       "registered_at": "2026-12-03T18:00:42Z",
       "url": "https://aiagentid.org/registry/v1/00000000000070.json"
+    },
+    {
+      "aiid": "aiid:00000000000071",
+      "name": "ZEQ",
+      "kind": "personal intelligence (PI)",
+      "status": "active",
+      "registered_at": "2026-12-03T18:20:38Z",
+      "url": "https://aiagentid.org/registry/v1/00000000000071.json"
+    },
+    {
+      "aiid": "aiid:00000000000072",
+      "name": "Tomek-test-2",
+      "kind": "personal intelligence (PI)",
+      "status": "active",
+      "registered_at": "2026-12-03T18:20:38Z",
+      "url": "https://aiagentid.org/registry/v1/00000000000072.json"
     }
   ]
 }
