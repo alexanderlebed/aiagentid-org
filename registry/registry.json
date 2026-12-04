@@ -2,8 +2,8 @@
   "standard": "aiid/1.0",
   "registry": "https://aiagentid.org",
   "count": 90,
-  "entries": 110,
-  "head": "sha256:47a08233202cc950c2f2d2938718475397eb78e0a468874776dad1103246cb05",
+  "entries": 111,
+  "head": "sha256:d1c9c6948d3e3ade3442ee8d2a426c56b1367acddbac27c906962c63e2a02b05",
   "keys": "https://aiagentid.org/.well-known/aiid-registry.json",
   "records": [
     {
@@ -720,7 +720,7 @@
     },
     {
       "aiid": "aiid:00000000000090",
-      "name": "ZEQ",
+      "name": "Assistant",
       "kind": "personal intelligence (PI)",
       "status": "active",
       "registered_at": "2026-12-04T03:30:43Z",
