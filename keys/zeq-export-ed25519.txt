@@ -1,0 +1,12 @@
+ZEQ export signing key — public half (Ed25519, raw 32 bytes, base64)
+
+U8cDawmWFlIYb5OIPRp0/mKMaZ1bSHzBhCnPQMYxWHU=
+
+Issuer: ZEQ (LARZEQ), made 8 December 2026.
+Use: every genuine ZEQ export file (format odis-0.1 and later) carries
+  "signature": {"alg": "ed25519", "public_key": <this key>, "sig": <base64>}
+over the JSON {"format", "sha256"} written with sorted keys and no spaces.
+A file signed by any other key is not from ZEQ. The private half never leaves ZEQ's server.
+
+The same key is published by ZEQ at https://zeq.mobi/restore/odis-0.1.html — two places,
+so a person can check one against the other.
