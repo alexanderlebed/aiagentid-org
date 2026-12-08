@@ -1285,5 +1285,15 @@
     "stamped_at": "2026-12-08T05:20:50Z",
     "status": "bitcoin",
     "block": 979246
+  },
+  {
+    "entries": 153,
+    "head": "sha256:f01bf6ef42e28655d1ed07c015e0c3a6ec7e46465381e627087213a3490d8f60",
+    "text": "anchors/000153.txt",
+    "proof": "anchors/000153.txt.ots",
+    "network": "Bitcoin",
+    "via": "OpenTimestamps",
+    "stamped_at": "2026-12-08T17:50:45Z",
+    "status": "pending"
   }
 ]
