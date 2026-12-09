@@ -18,6 +18,7 @@ Standard 1.1 (`spec.html`, also `spec-1.1.html`). Adds to 1.0, changes nothing i
 - New pages: How it works (`how.html`), What works today (`status.html`), the A2A extension, schemas, this changelog (`changes.html`). Compare rewritten as a decision table with dates. Dark mode; readable down to 320 px.
 - `/keys/` is built with the rest of the site; the ZEQ export key on it is unchanged.
 - Decision record with sources: `ALIGNMENT.md`.
+- `my/`: a phone page in the ZEQ style that shows only the visitor's own agents (from the link, e.g. `/my/#137`, kept on the phone), with a short explanation; it can be added to the home screen. ZEQ links to it from Controls.
 - `tools/aiid.py`: builds the DID documents and credential views; `issue` and `update` accept `channels` and `keys`; `verify` accepts a DID.
 
 ## 1.0 — 31 October 2026

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My agents — Agent ID</title>
+<meta name="description" content="Your AI agents in the public Agent ID registry: whom they work for, what they may do, checked on your phone.">
+<meta name="theme-color" content="#070A10">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Agent ID">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root{--bg:#070A10;--surface:#12161D;--surface2:#1A1F27;--fg:#F2F4F6;--fg2:#D8DDE2;--muted:#AAB2BC;--muted2:#89929D;--plat:#D4DAE1;--hair:rgba(214,220,228,.14);--hair2:rgba(214,220,228,.32);--wash:rgba(214,220,228,.06);--ok:#6FD8A8;--bad:#FF8F8F;--warn:#E8C27A;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{background:radial-gradient(120% 60% at 50% -10%,#1b2230 0%,rgba(7,10,16,0) 60%),var(--bg);color:var(--fg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:520px;margin:0 auto;padding:0 18px 48px}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 0 8px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none;font-weight:600;letter-spacing:.02em}
+.brand img{width:26px;height:26px;border-radius:7px;}
+h1{font-size:clamp(28px,8vw,36px);line-height:1.12;letter-spacing:-.02em;font-weight:600;margin:26px 0 10px;background:linear-gradient(180deg,#fff 0%,#C9D0D8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:15.5px;max-width:30em}
+.card{position:relative;margin:22px 0;border-radius:22px;padding:22px 20px 18px;background:linear-gradient(160deg,#1C222C 0%,#12161D 45%,#0D1118 100%);border:1px solid var(--hair);box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 24px 60px -30px rgba(0,0,0,.9);overflow:hidden}
+.card:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(230,235,240,.07) 45%,rgba(255,255,255,0) 60%);pointer-events:none}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.name{font-size:26px;font-weight:600;letter-spacing:-.01em;line-height:1.15}
+.kind{color:var(--muted);font-size:14px;margin-top:2px}
+.pill{font-size:12px;border-radius:999px;padding:3px 10px;border:1px solid currentColor;white-space:nowrap;letter-spacing:.02em}
+.pill.active{color:var(--ok)}.pill.suspended{color:var(--warn)}.pill.revoked{color:var(--bad)}
+.id{font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--plat);letter-spacing:.06em;margin:16px 0 0;opacity:.9;overflow-wrap:anywhere}
+.summary{margin:14px 0 4px;color:var(--fg2)}
+.row{display:flex;gap:10px;padding:11px 0;border-top:1px solid var(--hair);font-size:14.5px}
+.row:first-of-type{margin-top:12px}
+.row b{flex:0 0 7.2em;color:var(--muted);font-weight:500}
+.row span{flex:1;min-width:0;overflow-wrap:anywhere}
+details{border-top:1px solid var(--hair);padding:10px 0 0}
+summary{cursor:pointer;color:var(--plat);font-size:14.5px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:" ›";color:var(--muted2)}
+details[open] summary:after{content:" ˅"}
+.lists{display:grid;gap:12px;margin:12px 0 4px}
+.lists h3{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted2);font-weight:600;margin-bottom:4px}
+.lists ul{padding-left:1.1em;color:var(--fg2);font-size:14.5px}
+.lists li{margin:3px 0}
+.check{margin-top:14px;font-size:14px;color:var(--muted);display:grid;gap:6px}
+.check .ok{color:var(--ok)}.check .bad{color:var(--bad)}.check .warn{color:var(--warn)}
+.link{display:inline-block;margin-top:14px;color:var(--plat);font-size:14px;text-decoration:none;border-bottom:1px solid var(--hair2)}
+.empty{color:var(--muted);margin:26px 0;border:1px dashed var(--hair2);border-radius:18px;padding:18px}
+form{display:flex;gap:8px;margin:14px 0}
+input{flex:1;min-width:0;background:var(--surface);border:1px solid var(--hair);color:var(--fg);border-radius:14px;padding:12px 14px;font:inherit;font-size:16px}
+input:focus{outline:none;border-color:var(--hair2)}
+button.go{background:linear-gradient(180deg,#EEF1F4,#C9D0D8);color:#0B0D11;border:0;border-radius:14px;padding:0 18px;font:inherit;font-weight:600;cursor:pointer}
+.forget{background:none;border:0;color:var(--muted2);font:inherit;font-size:13px;cursor:pointer;padding:0;margin-top:10px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.16em;color:var(--muted2);font-weight:600;margin:44px 0 6px}
+.slides{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:12px -18px 0;padding:4px 18px 14px;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 84%;scroll-snap-align:start;border-radius:20px;padding:22px 20px;background:var(--surface);border:1px solid var(--hair)}
+.slide .n{font:12px ui-monospace,Menlo,monospace;color:var(--muted2);letter-spacing:.1em}
+.slide h3{font-size:20px;font-weight:600;margin:10px 0 8px;line-height:1.25}
+.slide p{color:var(--fg2);font-size:15px}
+.dots{display:flex;gap:6px;justify-content:center}
+.dots i{width:6px;height:6px;border-radius:9px;background:var(--hair2)}
+.dots i.on{background:var(--plat);width:16px}
+footer{margin-top:40px;color:var(--muted2);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 16px}
+footer a{color:var(--muted);text-decoration:none}
+</style>
+</head>
+<body>
+<div class=wrap>
+<header><a class=brand href="../index.html"><img src="icon-180.png" alt="">Agent ID</a></header>
+
+<h1>My agents</h1>
+<p class=sub>The AI agents that work for you, as the public registry records them — checked right here on your phone.</p>
+
+<div id=agents></div>
+<div id=add hidden>
+<form id=form><input id=input inputmode=text autocomplete=off placeholder="aiid:00000000000005" aria-label="Agent ID"><button class=go type=submit>Add</button></form>
+</div>
+
+<h2>What is this</h2>
+<div class=slides id=slides>
+<div class=slide><div class=n>01</div><h3>A number for life</h3><p>Each agent gets a permanent number in an open, public registry. It is never given to anyone else.</p></div>
+<div class=slide><div class=n>02</div><h3>It works for you</h3><p>The record says whom the agent serves. If that is a private person, it names no one: only a sealed reference your operator opens at your request.</p></div>
+<div class=slide><div class=n>03</div><h3>Within clear limits</h3><p>What it may do, and what it may not. What it does outside those limits is not done in your name.</p></div>
+<div class=slide><div class=n>04</div><h3>Anyone can check</h3><p>A letter or a call from your agent carries its number. Anyone can check it, and no one — not even the registry — can quietly change the record: every change is chained and stamped in Bitcoin.</p></div>
+</div>
+<div class=dots id=dots><i class=on></i><i></i><i></i><i></i></div>
+
+<footer><a href="../how.html">How it works</a><a href="../verify.html">Check any agent</a><a href="../index.html">aiagentid.org</a></footer>
+</div>
+
+<script src="../assets/verify.js"></script>
+<script>
+(function () {
+  var EN = {
+    empty: "Your agents will appear here. Open this page from ZEQ (Controls → Agent ID), or enter an agent's number.",
+    works: "Works for", you: "you (name not disclosed)", operator: "Operator", since: "Registered", version: "Version",
+    may: "May", mayNot: "May not", cond: "Conditions", scope: "What it may and may not do",
+    record: "Open the public record", forget: "Remove from this phone",
+    checking: "Checking the signature…", signed: "The registry's signature holds: the record is genuine and unchanged.",
+    logok: "In the registry's public chain", inactive: "This agent is not active: nothing it does now is within its scope.",
+    notfound: "No such agent in the registry.", active: "active", suspended: "suspended", revoked: "revoked"
+  };
+  var KEY = "aiid-my-agents";
+  function store(v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(KEY) || "[]"); localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { return []; } }
+  var T = function (k) { return EN[k] || k; };
+  // the agents: from the link ZEQ opens (#137 or #aiid:…, several separated by commas), else
+  // those this phone remembers. The fragment never reaches any server.
+  function numbers(text) {
+    return (text || "").split(/[,\s]+/).map(function (x) {
+      var m = x.match(/(\d{1,14})$/); return m ? ("00000000000000" + m[1]).slice(-14) : null;
+    }).filter(Boolean);
+  }
+  var fromLink = numbers(decodeURIComponent(location.hash.slice(1)));
+  var mine = store();
+  fromLink.forEach(function (n) { if (mine.indexOf(n) < 0) mine.push(n); });
+  if (fromLink.length) store(mine);
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function list(title, xs) {
+    if (!xs || !xs.length) return null;
+    var d = el("div"); d.appendChild(el("h3", null, title));
+    var ul = el("ul"); xs.forEach(function (x) { ul.appendChild(el("li", null, x)); }); d.appendChild(ul); return d;
+  }
+  function row(card, k, v) { var r = el("div", "row"); r.appendChild(el("b", null, k)); r.appendChild(el("span", null, v)); card.appendChild(r); }
+  async function show(n, box) {
+    var card = el("div", "card"); box.appendChild(card);
+    var r;
+    try { r = await (await fetch("../registry/v1/" + n + ".json", { cache: "no-store" })).json(); }
+    catch (e) { card.appendChild(el("div", "kind", T("notfound") + " aiid:" + n)); return; }
+    var top = el("div", "top"); var left = el("div");
+    left.appendChild(el("div", "name", r.name)); left.appendChild(el("div", "kind", r.kind));
+    top.appendChild(left); top.appendChild(el("span", "pill " + r.status, T(r.status)));
+    card.appendChild(top);
+    card.appendChild(el("div", "id", r.aiid));
+    card.appendChild(el("p", "summary", (r.scope || {}).summary || ""));
+    var p = r.principal || {};
+    row(card, T("works"), p.disclosed === false ? T("you") : (p.name || "—"));
+    if (r.operator) row(card, T("operator"), r.operator.name);
+    row(card, T("since"), new Date(r.registered_at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }));
+    var det = el("details"); det.appendChild(el("summary", null, T("scope")));
+    var lists = el("div", "lists");
+    [list(T("may"), r.scope.may), list(T("mayNot"), r.scope.may_not), list(T("cond"), r.scope.conditions)]
+      .forEach(function (x) { if (x) lists.appendChild(x); });
+    det.appendChild(lists); card.appendChild(det);
+    var check = el("div", "check"); card.appendChild(check);
+    var line = el("div", null, T("checking")); check.appendChild(line);
+    var a = el("a", "link", T("record")); a.href = "../registry/v1/" + n + ".html"; card.appendChild(a);
+    var f = el("button", "forget", T("forget")); f.type = "button"; card.appendChild(el("br")); card.appendChild(f);
+    f.onclick = function () { mine = mine.filter(function (x) { return x !== n; }); store(mine); render(); };
+    if (r.status !== "active") check.appendChild(el("div", "warn", "! " + T("inactive")));
+    try {
+      await window.AgentID.verify(r);
+      line.className = "ok"; line.textContent = "✓ " + T("signed");
+      var l2 = el("div", null, "…"); check.appendChild(l2);
+      try { var said = await window.AgentID.inLog(r); l2.className = "ok"; l2.textContent = "✓ " + T("logok") + ": " + said.replace(/^In the log: /, ""); }
+      catch (e) { l2.className = "bad"; l2.textContent = "✗ " + e.message; }
+    } catch (e) { line.className = "bad"; line.textContent = "✗ " + e.message; }
+  }
+  function render() {
+    var box = document.getElementById("agents"); box.textContent = "";
+    document.getElementById("add").hidden = mine.length > 0;
+    if (!mine.length) box.appendChild(el("p", "empty", T("empty")));
+    mine.forEach(function (n) { show(n, box); });
+  }
+  document.getElementById("form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    numbers(document.getElementById("input").value).forEach(function (n) { if (mine.indexOf(n) < 0) mine.push(n); });
+    store(mine); render();
+  });
+  var slides = document.getElementById("slides"), dots = document.querySelectorAll("#dots i");
+  slides.addEventListener("scroll", function () {
+    var i = Math.round(slides.scrollLeft / (slides.firstElementChild.offsetWidth + 12));
+    dots.forEach(function (d, j) { d.className = i === j ? "on" : ""; });
+  }, { passive: true });
+  render();
+})();
+</script>
+</body>
+</html>

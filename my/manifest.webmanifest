@@ -1,0 +1,14 @@
+{
+  "name": "Agent ID — My agents",
+  "short_name": "Agent ID",
+  "description": "Your AI agents in the public Agent ID registry.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070A10",
+  "theme_color": "#070A10",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
