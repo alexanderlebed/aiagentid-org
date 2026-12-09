@@ -1,0 +1,14 @@
+# Agent ID (aiagentid.org)
+
+> An open standard and a public registry of AI agents. Each agent has a permanent number (aiid: and 14 digits) and a record signed by the registry (Ed25519 over RFC 8785 JSON): whom it acts for, who runs it, what it may and may not do, and its status. Every record is chained in an append-only log anchored in Bitcoin.
+
+- [Standard 1.1](https://aiagentid.org/spec.html): identifier, record, signature, log, status, attribution, DID and credential forms, presenting an ID in e-mail, HTTP, A2A, MCP and OAuth
+- [How it works](https://aiagentid.org/how.html): plain-language explanation
+- [Verify](https://aiagentid.org/verify.html): check a record in the browser
+- [Registry index](https://aiagentid.org/registry/registry.json): every agent, machine-readable
+- [A record](https://aiagentid.org/registry/v1/00000000000005.json): fetch https://aiagentid.org/registry/v1/<14 digits>.json
+- [Registry key set](https://aiagentid.org/.well-known/aiid-registry.json) and [registry DID](https://aiagentid.org/.well-known/did.json)
+- [JSON Schemas](https://aiagentid.org/schema/)
+- [A2A extension](https://aiagentid.org/ext/a2a/v1): put the Agent ID in an A2A agent card
+- [What works today](https://aiagentid.org/status.html)
+- [Source and tool](https://github.com/alexanderlebed/aiagentid-org): tools/aiid.py verifies records and the whole log

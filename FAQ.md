@@ -6,7 +6,7 @@ An open standard and a public registry. Each AI agent gets a permanent number (`
 
 ## Is the registry live?
 
-Yes. Standard 1.0 and the registry have been live since 31 October 2026. Every record is signed, every change is in an append-only log, and the head of the log is anchored in Bitcoin. Check any record at <https://aiagentid.org/verify.html>.
+Yes. The registry has been live since 31 October 2026; the standard is at version 1.1 (9 December 2026). Every record is signed, every change is in an append-only log, and the head of the log is anchored in Bitcoin. Check any record at <https://aiagentid.org/verify.html>.
 
 ## Does a ✓ mean I can trust the agent?
 
@@ -19,6 +19,14 @@ They grant access inside one system. Agent ID answers a different question, in p
 ## What if the principal is a private person?
 
 The record names no one. It carries a keyed commitment that the operator confirms only at the principal's request or by law.
+
+## Does it work with DIDs, Verifiable Credentials, A2A, MCP, OAuth?
+
+Yes, since 1.1: every agent also has a DID (`did:web:aiagentid.org:agent:<number>`) and a credential view; A2A cards carry the ID through an extension, MCP through `_meta`, OAuth tokens through `act`. See <https://aiagentid.org/compare.html>.
+
+## Does it make an agent compliant with the EU AI Act?
+
+No. Stating an Agent ID tells people they are dealing with an agent and for whom it works, which helps with the disclosure Article 50 asks for; compliance is for the agent's provider and the law.
 
 ## Who controls the registry?
 

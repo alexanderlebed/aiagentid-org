@@ -1,0 +1,29 @@
+<!-- What works today — Agent ID | An honest list of what Agent ID does today and what it does not do yet. -->
+<h1>What works today, and what does not yet</h1>
+<p class=lead>As of 9 December 2026, Standard 1.1, {{count}} agents in the registry. Checked against the files in this repository, not against plans.</p>
+
+<div class=scroll><table class="list grid">
+<thead><tr><th>Capability</th><th>State</th><th>Where, or why not</th></tr></thead>
+<tbody>
+<tr><td>Permanent numbers, never reused</td><td class=yes>works</td><td>Assigned in sequence; revoked numbers stay taken.</td></tr>
+<tr><td>Records signed with Ed25519</td><td class=yes>works</td><td>Every record since 31 October 2026; key at <a href=".well-known/aiid-registry.json">/.well-known/aiid-registry.json</a>.</td></tr>
+<tr><td>Append-only, hash-chained log</td><td class=yes>works</td><td><a href="registry/log.jsonl">log.jsonl</a>; anyone can replay it, in the browser or with <code>aiid.py verify-log</code>.</td></tr>
+<tr><td>Head of the log stamped in Bitcoin</td><td class=yes>works</td><td>Through OpenTimestamps, after each new head: <a href="registry/anchors.json">anchors.json</a>.</td></tr>
+<tr><td>Verification in the browser</td><td class=yes>works</td><td>Signature, place in the log, Bitcoin anchor; Agent ID, DID, URL, domain, e-mail header or A2A card as input. Needs a browser with Ed25519 (current Chrome, Safari, Firefox, Edge).</td></tr>
+<tr><td>Status: active, suspended, revoked</td><td class=yes>works</td><td>A change of status is a new signed version.</td></tr>
+<tr><td>Private principals</td><td class=yes>works</td><td>The record holds a keyed commitment instead of a name.</td></tr>
+<tr><td>Self-declared records on one's own domain</td><td class=yes>works</td><td><code>/.well-known/aiid.json</code>, signed by the domain's own key.</td></tr>
+<tr><td>W3C DID for every agent and for the registry</td><td class=yes>works</td><td>did:web; <a href=".well-known/did.json">registry DID</a>, <a href="agent/00000000000005/did.json">an agent's DID</a>.</td></tr>
+<tr><td>Machine-readable schemas</td><td class=yes>works</td><td><a href="schema/">JSON Schemas</a> for the record, the key set, the registry index and the anchors.</td></tr>
+<tr><td>A2A agent card extension</td><td class=yes>published</td><td><a href="ext/a2a/v1.html">ext/a2a/v1</a>; the verifier reads cards. No agent card in the wild carries it yet.</td></tr>
+<tr><td>Verifiable Credential form</td><td class=part>partly</td><td>A credential <i>view</i> pinned to the signed record by digest. It has no proof of its own: a VC wallet will not accept it as a verified credential yet.</td></tr>
+<tr><td>Proof that the speaker is the agent</td><td class=part>partly</td><td>Standard 1.1 defines <code>channels</code> and agent <code>keys</code>; no record carries them yet, so today a ✓ proves the record, not the speaker.</td></tr>
+<tr><td>MCP and OAuth</td><td class=part>specified</td><td>How to carry the ID is written down (§10); no implementation is known to us yet.</td></tr>
+<tr><td>Inclusion proofs of a Merkle-tree log (as in Certificate Transparency)</td><td class=no>no</td><td>The log is a simple chain: checking one entry means reading the whole log. Fine at this size; a tree log would be needed at scale.</td></tr>
+<tr><td>Independent witnesses of the log</td><td class=no>no</td><td>Only Bitcoin anchors. No third party yet co-signs the head.</td></tr>
+<tr><td>More than one registry operator</td><td class=no>no</td><td>One registry, run by the standard's author, in public (<a href="https://github.com/alexanderlebed/aiagentid-org/blob/main/GOVERNANCE.md">governance</a>).</td></tr>
+<tr><td>Checking the principal's identity</td><td class=no>no</td><td>The registry confirms requests by e-mail with the principal. No EUDI wallet or other strong identity check yet.</td></tr>
+<tr><td>Recognised by a standards body or a law</td><td class=no>no</td><td>An independent open standard. Not W3C, IETF or EU-endorsed; nothing in it certifies legal compliance.</td></tr>
+<tr><td>Rating or certifying behaviour</td><td class=no>not planned</td><td>Out of scope by design.</td></tr>
+</tbody></table></div>
+<p class=dim>The full reasoning, with sources: <a href="compare.html">how it fits with the rest</a> and <a href="https://github.com/alexanderlebed/aiagentid-org/blob/main/ALIGNMENT.md">ALIGNMENT.md</a>.</p>

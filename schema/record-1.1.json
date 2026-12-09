@@ -1,0 +1,294 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aiagentid.org/schema/record-1.1.json",
+  "title": "Agent ID record, standard 1.1",
+  "description": "A record as published at /registry/v1/<number>.json and as an entry of /registry/log.jsonl. A self-declared record (standard §9) may omit aiid, seq and prev. A 1.1 verifier accepts 1.0 records and ignores unknown fields.",
+  "type": "object",
+  "required": [
+    "standard",
+    "name",
+    "kind",
+    "status",
+    "principal",
+    "scope",
+    "registered_at",
+    "updated_at",
+    "version",
+    "proof"
+  ],
+  "properties": {
+    "standard": {
+      "enum": [
+        "aiid/1.0",
+        "aiid/1.1"
+      ]
+    },
+    "aiid": {
+      "type": "string",
+      "pattern": "^aiid:[0-9]{14}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "active",
+        "suspended",
+        "revoked"
+      ]
+    },
+    "status_reason": {
+      "type": "string"
+    },
+    "principal": {
+      "$ref": "#/$defs/party"
+    },
+    "operator": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/party"
+        }
+      ]
+    },
+    "scope": {
+      "type": "object",
+      "required": [
+        "summary"
+      ],
+      "properties": {
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "may": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "may_not": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "registered_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "prev": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      ]
+    },
+    "contact": {
+      "type": "string"
+    },
+    "anchors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "network": {
+            "type": "string"
+          },
+          "tx": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "legacy": {
+      "type": "string",
+      "format": "uri"
+    },
+    "proof": {
+      "type": "object",
+      "required": [
+        "alg",
+        "key",
+        "value"
+      ],
+      "properties": {
+        "alg": {
+          "const": "Ed25519"
+        },
+        "key": {
+          "type": "string",
+          "format": "uri"
+        },
+        "value": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{86}$"
+        }
+      }
+    },
+    "channels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "value"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "domain",
+              "email",
+              "phone",
+              "url",
+              "a2a",
+              "mcp"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "keys": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/key"
+      }
+    }
+  },
+  "$defs": {
+    "party": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "human",
+            "organization"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "disclosed": {
+          "const": false
+        },
+        "commitment": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+:[0-9a-f]{32,}$"
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "name"
+          ],
+          "not": {
+            "required": [
+              "disclosed"
+            ]
+          }
+        },
+        {
+          "required": [
+            "disclosed",
+            "commitment"
+          ],
+          "not": {
+            "required": [
+              "name"
+            ]
+          }
+        }
+      ]
+    },
+    "key": {
+      "type": "object",
+      "required": [
+        "id",
+        "alg",
+        "public"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "alg": {
+          "const": "Ed25519"
+        },
+        "public": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{43}$",
+          "description": "32 raw bytes, base64url without padding"
+        },
+        "since": {
+          "type": "string"
+        },
+        "jwk": {
+          "type": "object",
+          "required": [
+            "kty",
+            "crv",
+            "x"
+          ],
+          "properties": {
+            "kty": {
+              "const": "OKP"
+            },
+            "crv": {
+              "const": "Ed25519"
+            },
+            "x": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

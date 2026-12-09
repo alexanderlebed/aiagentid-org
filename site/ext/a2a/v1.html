@@ -1,0 +1,30 @@
+<!-- Agent ID extension for A2A, v1 | How an A2A agent card names the agent's Agent ID: the extension https://aiagentid.org/ext/a2a/v1. -->
+<p class=crumb><a href="../../spec.html#present">Standard 1.1 §10</a> / A2A extension</p>
+<h1>Agent ID extension for A2A, v1</h1>
+<p class=lead>URI: <code class=wrap>https://aiagentid.org/ext/a2a/v1</code>. Lets an A2A agent card say which Agent ID record belongs to the agent — whom it acts for, and within what.</p>
+<h2>In the agent card</h2>
+<p>Add one entry to <code>capabilities.extensions</code> of the card served at <code>/.well-known/agent-card.json</code>:</p>
+<pre><code>{
+  "name": "…",
+  "capabilities": {
+    "extensions": [{
+      "uri": "https://aiagentid.org/ext/a2a/v1",
+      "description": "Agent ID: whom this agent acts for, and within what",
+      "required": false,
+      "params": { "aiid": "aiid:00000000000005" }
+    }]
+  }
+}</code></pre>
+<ul>
+<li><code>params.aiid</code> (required): the Agent ID, <code>aiid:</code> and 14 digits.</li>
+<li><code>required</code> SHOULD be <code>false</code>: a client that does not know this extension can still talk to the agent.</li>
+<li>The extension adds no messages, methods or headers. A client does not need to activate it.</li>
+</ul>
+<h2>Checking it</h2>
+<ol>
+<li>Fetch the record <code>https://aiagentid.org/registry/v1/&lt;number&gt;.json</code> and verify it (standard §4–§6).</li>
+<li>Check that the card's domain is one of the record's <code>channels</code> (type <code>domain</code> or <code>a2a</code>). If it is not, the card names the record but nothing ties the two: treat it as a claim (§11).</li>
+<li>If the card is signed (A2A <code>signatures</code>, JWS over the JCS-canonical card) with a key listed in the record's <code>keys</code>, that ties them too.</li>
+</ol>
+<p>The <a href="../../verify.html">Verify</a> page does steps 1 and 2: give it the card's URL or the agent's domain.</p>
+<p class=dim>Before Standard 1.1, cards were told to carry a top-level <code>"agent_id"</code>. A2A has no such field; verifiers still read it, but new cards should use this extension.</p>

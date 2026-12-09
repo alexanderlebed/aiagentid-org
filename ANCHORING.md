@@ -1,3 +1,5 @@
+> Note added 9 December 2026: this text dates from February 2026 and is kept unchanged below. Since Standard 1.0 (31 October 2026) the registry anchors every head of its log in Bitcoin through OpenTimestamps — see https://aiagentid.org/spec.html#log and `registry/anchors.json`.
+
 # Optional Blockchain Anchoring
 
 ## Purpose

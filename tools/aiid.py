@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""aiid — issue, sign and verify Agent ID records (Agent ID Standard 1.0).
+"""aiid — issue, sign and verify Agent ID records (Agent ID Standard 1.1; reads 1.0 too).
 
     aiid verify aiid:00000000000005      check one record against the registry key
+    aiid verify did:web:aiagentid.org:agent:00000000000005   the same, by its DID
     aiid verify https://x.org/agent.json  check a self-declared record against its own key
     aiid verify-log                       replay the whole registry chain
     aiid keygen my.key                    a key pair for a self-declared record
@@ -31,7 +32,12 @@ from pathlib import Path
 
 REGISTRY = "https://aiagentid.org"
 KEYS_URL = REGISTRY + "/.well-known/aiid-registry.json"
-STANDARD = "aiid/1.0"
+STANDARD = "aiid/1.0"        # what a record declares when it uses nothing newer
+STANDARD_1_1 = "aiid/1.1"    # a record that lists channels or keys of its own (standard 1.1 §11)
+SPEC = "aiid/1.1"            # the current version of the standard
+DID = "did:web:aiagentid.org"
+DID_AGENT = DID + ":agent:"
+CHANNEL_TYPES = ("domain", "email", "phone", "url", "a2a", "mcp")
 STATUSES = ("active", "suspended", "revoked")
 
 
@@ -88,7 +94,7 @@ def sign(record: dict, key, key_id: str) -> dict:
 
 
 def fetch(url: str) -> dict:
-    req = urllib.request.Request(url, headers={"User-Agent": "aiid/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "aiid/1.1"})
     with urllib.request.urlopen(req, timeout=20) as r:
         return json.load(r)
 
@@ -180,10 +186,33 @@ def issue(reg: Registry, spec: dict, key) -> dict:
         "scope": spec["scope"],
         "registered_at": spec.get("registered_at") or stamp, "updated_at": stamp,
     }
-    for extra in ("anchors", "legacy", "contact"):
+    for extra in ("anchors", "legacy", "contact", "channels", "keys"):
         if spec.get(extra):
             record[extra] = spec[extra]
+    check_new_fields(record)
+    record["standard"] = standard_of(record)
     return reg.append(record, key)
+
+
+def standard_of(record: dict) -> str:
+    """A record declares the lowest version that has every field it uses."""
+    return STANDARD_1_1 if record.get("channels") or record.get("keys") else STANDARD
+
+
+def check_new_fields(record: dict) -> None:
+    """The fields standard 1.1 adds (§11): channels the agent speaks from, keys of its own."""
+    for c in record.get("channels") or []:
+        if not (isinstance(c, dict) and c.get("type") in CHANNEL_TYPES
+                and isinstance(c.get("value"), str) and c["value"]):
+            raise SystemExit(f"a channel is {{type: {'|'.join(CHANNEL_TYPES)}, value}}; not {c!r}")
+    for k in record.get("keys") or []:
+        try:
+            ok = (isinstance(k, dict) and k.get("alg") == "Ed25519" and str(k.get("id", ""))
+                  and len(unb64(k.get("public", ""))) == 32)
+        except Exception:                                        # noqa: BLE001
+            ok = False
+        if not ok:
+            raise SystemExit(f"an agent key is {{id, alg: Ed25519, public: 32 bytes base64url}}; not {k!r}")
 
 
 def ots() -> str:
@@ -255,7 +284,7 @@ def set_status(reg: Registry, aiid: str, status: str, reason: str, key) -> dict:
 
 
 #: What a new version may change; the number, the status and the registration date stay.
-MUTABLE = ("name", "kind", "principal", "operator", "scope", "contact")
+MUTABLE = ("name", "kind", "principal", "operator", "scope", "contact", "channels", "keys")
 
 
 def update(reg: Registry, aiid: str, changes: dict, key) -> dict | None:
@@ -272,7 +301,8 @@ def update(reg: Registry, aiid: str, changes: dict, key) -> dict | None:
     new = {**unsigned(old), **changes}
     if all(new.get(f) == old.get(f) for f in MUTABLE):
         return None
-    new.update(version=old["version"] + 1, updated_at=now())
+    check_new_fields(new)
+    new.update(version=old["version"] + 1, updated_at=now(), standard=standard_of(new))
     return reg.append(new, key)
 
 
@@ -297,13 +327,15 @@ def esc(v) -> str:
 
 
 #: Changes whenever the stylesheet does, so a browser never shows new pages with old styles.
-ASSETS_V = hashlib.sha256((Path(__file__).resolve().parent.parent / "assets" / "aiid.css")
-                          .read_bytes()).hexdigest()[:8] if (Path(__file__).resolve().parent.parent
-                                                            / "assets" / "aiid.css").exists() else "1"
+_CSS = Path(__file__).resolve().parent.parent / "assets" / "aiid.css"
+ASSETS_V = hashlib.sha256(_CSS.read_bytes()).hexdigest()[:8] if _CSS.exists() else "1"
+_JS = Path(__file__).resolve().parent.parent / "assets" / "verify.js"
+JS_V = hashlib.sha256(_JS.read_bytes()).hexdigest()[:8] if _JS.exists() else "1"
 
 
 def page(title: str, body: str, desc: str = "", depth: int = 0) -> str:
     up = "../" * depth
+    body = body.replace("{{up}}", up).replace("{{js}}", f"{up}assets/verify.js?v={JS_V}")
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -320,11 +352,11 @@ def page(title: str, body: str, desc: str = "", depth: int = 0) -> str:
 </head>
 <body>
 <header class="top"><a class="brand" href="{up}index.html"><img src="{up}assets/mark.svg" alt="" width="22" height="22">Agent ID</a>
-<nav><a href="{up}registry/index.html">Registry</a><a href="{up}verify.html">Verify</a><a href="{up}register.html">Register</a><a href="{up}spec.html">Standard</a><a href="{up}compare.html">Compare</a><a href="{up}about.html">About</a></nav></header>
+<nav><a href="{up}registry/index.html">Registry</a><a href="{up}verify.html">Verify</a><a href="{up}how.html">How it works</a><a href="{up}spec.html">Standard</a><a href="{up}register.html">Register</a><a href="{up}about.html">About</a></nav></header>
 <main>
 {body}
 </main>
-<footer><span>aiagentid.org · open standard and public registry · <a href="{up}spec.html">Standard 1.0</a></span><span><a href="https://github.com/alexanderlebed/aiagentid-org">source</a> · <a href="mailto:contact@aiagentid.org">contact@aiagentid.org</a></span></footer>
+<footer><span>aiagentid.org · open standard and public registry · <a href="{up}spec.html">Standard 1.1</a> · <a href="{up}status.html">what works today</a> · <a href="{up}changes.html">changelog</a></span><span><a href="https://github.com/alexanderlebed/aiagentid-org">source</a> · <a href="mailto:contact@aiagentid.org">contact@aiagentid.org</a></span></footer>
 </body>
 </html>
 """
@@ -360,6 +392,103 @@ def anchor_rows(r: dict, items: list[dict]) -> list[tuple[str, str]]:
     return [("Bitcoin", f"stamped {esc(a['stamped_at'][:10])}, waiting for a block · {proof}")]
 
 
+# --- the derived forms: DID documents and the credential view (standard 1.1 §12) -------------
+
+_B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
+
+
+def base58(raw: bytes) -> str:
+    n, out = int.from_bytes(raw, "big"), ""
+    while n:
+        n, r = divmod(n, 58)
+        out = _B58[r] + out
+    return "1" * (len(raw) - len(raw.lstrip(b"\0"))) + out
+
+
+def multikey(public_b64url: str) -> str:
+    """An Ed25519 public key as a W3C Multikey: base58btc of 0xed01 and the 32 bytes."""
+    return "z" + base58(b"\xed\x01" + unb64(public_b64url))
+
+
+def jwk(public_b64url: str) -> dict:
+    """The same key as a JSON Web Key (RFC 8037)."""
+    return {"kty": "OKP", "crv": "Ed25519", "x": public_b64url}
+
+
+def agent_did(aiid: str) -> str:
+    return DID_AGENT + number(aiid)
+
+
+def from_did(did: str) -> str:
+    """did:web:aiagentid.org:agent:<14 digits> -> aiid:<14 digits>."""
+    if not did.startswith(DID_AGENT):
+        raise SystemExit(f"not an Agent ID DID: {did!r}")
+    return "aiid:" + number(did[len(DID_AGENT):])
+
+
+def registry_did_doc(keys: dict) -> dict:
+    vms = [{"id": f"{DID}#{k['id']}", "type": "Multikey", "controller": DID,
+            "publicKeyMultibase": multikey(k["public"])}
+           for k in keys.get("keys", []) if k.get("alg") == "Ed25519"]
+    return {"@context": ["https://www.w3.org/ns/did/v1", "https://w3id.org/security/multikey/v1"],
+            "id": DID,
+            "alsoKnownAs": [REGISTRY],
+            "verificationMethod": vms,
+            "assertionMethod": [v["id"] for v in vms],
+            "service": [{"id": DID + "#registry", "type": "AgentIdRegistry",
+                         "serviceEndpoint": REGISTRY + "/registry/registry.json"},
+                        {"id": DID + "#log", "type": "AgentIdLog",
+                         "serviceEndpoint": REGISTRY + "/registry/log.jsonl"},
+                        {"id": DID + "#keys", "type": "AgentIdKeySet",
+                         "serviceEndpoint": KEYS_URL}]}
+
+
+def agent_did_doc(r: dict) -> dict:
+    did, n = agent_did(r["aiid"]), number(r["aiid"])
+    doc = {"@context": ["https://www.w3.org/ns/did/v1", "https://w3id.org/security/multikey/v1"],
+           "id": did, "controller": DID,
+           "alsoKnownAs": [r["aiid"], f"{REGISTRY}/registry/v1/{n}.html"]}
+    if r.get("status") == "active" and r.get("keys"):     # an inactive agent's keys prove nothing
+        vms = [{"id": f"{did}#{k['id']}", "type": "Multikey", "controller": did,
+                "publicKeyMultibase": multikey(k["public"])} for k in r["keys"]]
+        doc.update(verificationMethod=vms, authentication=[v["id"] for v in vms],
+                   assertionMethod=[v["id"] for v in vms])
+    doc["service"] = [{"id": did + "#record", "type": "AgentIdRecord",
+                       "serviceEndpoint": f"{REGISTRY}/registry/v1/{n}.json"},
+                      {"id": did + "#credential", "type": "AgentIdCredential",
+                       "serviceEndpoint": f"{REGISTRY}/agent/{n}/credential.json"}]
+    return doc
+
+
+def credential(r: dict, record_bytes: bytes) -> dict:
+    """The record in the shape of a W3C Verifiable Credential 2.0. It carries no proof of its
+    own: its integrity is the registry's signature on the record it pins by digest."""
+    n = number(r["aiid"])
+    subject = {"id": agent_did(r["aiid"]), "aiid": r["aiid"], "name": r["name"],
+               "kind": r["kind"], "status": r["status"], "principal": r["principal"],
+               "operator": r.get("operator"), "scope": r["scope"]}
+    for f in ("status_reason", "channels", "contact"):
+        if r.get(f):
+            subject[f] = r[f]
+    return {"@context": ["https://www.w3.org/ns/credentials/v2"],
+            "id": f"{REGISTRY}/agent/{n}/credential.json",
+            "type": ["VerifiableCredential", "AgentIdCredential"],
+            "name": f"Agent ID record {r['aiid']}, version {r['version']}",
+            "description": "Unsecured view of a signed Agent ID record. Verify the record it "
+                           "pins (relatedResource); the record is authoritative.",
+            "issuer": {"id": DID, "name": "Agent ID registry (aiagentid.org)"},
+            "validFrom": r["registered_at"],
+            "credentialSubject": subject,
+            "relatedResource": [{
+                "id": f"{REGISTRY}/registry/v1/{n}.json",
+                "mediaType": "application/json",
+                "digestSRI": "sha256-" + base64.b64encode(hashlib.sha256(record_bytes).digest()).decode()}]}
+
+
+def dump(obj) -> str:
+    return json.dumps(obj, ensure_ascii=False, indent=2) + "\n"
+
+
 def record_page(r: dict, stamps: list[dict] | None = None) -> str:
     n = number(r["aiid"])
     s = r["scope"]
@@ -368,14 +497,20 @@ def record_page(r: dict, stamps: list[dict] | None = None) -> str:
              + (f" — {esc(r['status_reason'])}" if r.get("status_reason") else "")),
             ("Principal", who(r["principal"])), ("Operator", who(r.get("operator"))),
             ("Registered", esc(r["registered_at"][:10])),
-            ("Version", f"{r['version']} · updated {esc(r['updated_at'][:10])}")]
+            ("Version", f"{r['version']} · updated {esc(r['updated_at'][:10])} · "
+                        f"standard {esc(r.get('standard', STANDARD).split('/')[-1])}")]
     if r.get("contact"):
         rows.append(("Contact", esc(r["contact"])))
+    for c in r.get("channels") or []:
+        rows.append((f"Speaks from ({esc(c.get('type'))})", f"<code class=wrap>{esc(c.get('value'))}</code>"))
+    for k in r.get("keys") or []:
+        rows.append(("Agent key", f"<code class=wrap>{esc(k.get('id'))}: {esc(k.get('public'))}</code>"))
     for a in r.get("anchors") or []:
         rows.append((esc(a.get("network")), f"<code class=wrap>{esc(a.get('tx'))}</code>"))
     rows += anchor_rows(r, stamps or [])
     if r.get("legacy"):
         rows.append(("First record", f'<a href="{esc(r["legacy"])}">February 2026 record</a>'))
+    rows.append(("DID", f'<a href="../../agent/{n}/did.json"><code class=wrap>{esc(agent_did(r["aiid"]))}</code></a>'))
     table = "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in rows)
     cols = "".join(f'<div class="col {key}"><h3>{label}</h3><ul>{items(s[key])}</ul></div>'
                    for label, key in (("May", "may"), ("May not", "may_not"))
@@ -387,14 +522,27 @@ def record_page(r: dict, stamps: list[dict] | None = None) -> str:
 <h1>{esc(r['name'])}</h1>
 <p class=lead>{esc(s.get('summary', ''))}</p>
 <div class=verify data-record="{n}.json">
-<button type=button>Verify this record</button><span class=out>Checks the registry's signature in your browser.</span>
+<button type=button>Verify this record</button><span class=out>Checks the registry's signature, the log and the Bitcoin anchor, in your browser.</span>
 </div>
-<table class=rec>{table}</table>
+<div class=scroll><table class=rec>{table}</table></div>
 <h2>Delegated scope</h2>
 {lists}
 <h2>Machine-readable</h2>
-<p><a href="{n}.json">{n}.json</a> — signed by the registry key, sequence {r['seq']} in the <a href="../log.jsonl">append-only log</a>.</p>
-<script src="../../assets/verify.js?v=2"></script>"""
+<ul>
+<li><a href="{n}.json">{n}.json</a> — the record, signed by the registry key; entry {r['seq']} of the <a href="../log.jsonl">append-only log</a>. This is the authoritative form.</li>
+<li><a href="../../agent/{n}/did.json">DID document</a> — <code class=wrap>{esc(agent_did(r["aiid"]))}</code>, resolvable by any did:web resolver.</li>
+<li><a href="../../agent/{n}/credential.json">Credential view</a> — the same record in the shape of a W3C Verifiable Credential 2.0, pinned to the signed record by its SHA-256.</li>
+</ul>
+<details><summary>Show it in an A2A agent card</summary>
+<pre><code>"capabilities": {{
+  "extensions": [{{
+    "uri": "https://aiagentid.org/ext/a2a/v1",
+    "description": "Agent ID: whom this agent acts for, and within what",
+    "required": false,
+    "params": {{ "aiid": "{esc(r['aiid'])}" }}
+  }}]
+}}</code></pre></details>
+<script src="{{{{js}}}}"></script>"""
     return page(f"{r['name']} — {r['aiid']}", body, s.get("summary", ""), depth=2)
 
 
@@ -408,41 +556,72 @@ def registry_page(records: list[dict], head: str) -> str:
 <p class=lead>{len(records)} agents. Every record is signed by the registry key and chained to the one before it, so no record can be changed or removed without it showing.</p>
 <div class=scroll><table class=list><thead><tr><th>Agent ID</th><th>Name</th><th>Kind</th><th>Principal</th><th>Status</th><th>Registered</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class=dim>Head of the chain: <code class=wrap>{esc(head)}</code><br>
-Anchored in Bitcoin through OpenTimestamps: <a href="anchors.json">anchors.json</a> · Machine-readable: <a href="registry.json">registry.json</a> · <a href="log.jsonl">log.jsonl</a> · <a href="../.well-known/aiid-registry.json">registry key</a><br>
+Anchored in Bitcoin through OpenTimestamps: <a href="anchors.json">anchors.json</a> · Machine-readable: <a href="registry.json">registry.json</a> · <a href="log.jsonl">log.jsonl</a> · <a href="../.well-known/aiid-registry.json">registry key</a> · <a href="../.well-known/did.json">registry DID</a><br>
 The records of February 2026, before signatures: <a href="aiid-00000000000001.html">1</a> · <a href="aiid-00000000000002.html">2</a> · <a href="aiid-00000000000003.html">3</a> · <a href="aiid-00000000000004.html">4</a> · <a href="dar-00000000000001.html">dar 1</a></p>"""
     return page("Agent ID Registry", body, "The public registry of artificial agents: who acts, for whom, within what.", depth=1)
 
 
+#: Pages served at a second address too: the latest standard is also at its versioned one.
+ALIASES = {"spec.html": ["spec-1.1.html"]}
+
+
+def redirect(to: str) -> str:
+    return (f'<!doctype html><meta charset="utf-8"><title>Agent ID</title>'
+            f'<link rel="canonical" href="{esc(to)}"><meta http-equiv="refresh" content="0; url={esc(to)}">'
+            f'<p><a href="{esc(to)}">{esc(to)}</a></p>\n')
+
+
 def build(reg: Registry) -> int:
     entries = reg.entries()
-    problems = verify_log(entries, reg.keys())
+    keys = reg.keys()
+    problems = verify_log(entries, keys)
     if problems:
         raise SystemExit("the log does not verify:\n  " + "\n  ".join(problems))
     current = sorted(reg.current().values(), key=lambda r: r["aiid"])
     reg.v1.mkdir(parents=True, exist_ok=True)
+    stamps = anchors(reg)
     for r in current:
         n = number(r["aiid"])
-        (reg.v1 / f"{n}.json").write_text(json.dumps(r, ensure_ascii=False, indent=2) + "\n")
-        (reg.v1 / f"{n}.html").write_text(record_page(r, anchors(reg)))
+        text = dump(r)
+        (reg.v1 / f"{n}.json").write_text(text)
+        (reg.v1 / f"{n}.html").write_text(record_page(r, stamps))
+        agent = reg.root / "agent" / n
+        agent.mkdir(parents=True, exist_ok=True)
+        (agent / "did.json").write_text(dump(agent_did_doc(r)))
+        (agent / "credential.json").write_text(dump(credential(r, text.encode())))
+        (agent / "index.html").write_text(redirect(f"../../registry/v1/{n}.html"))
+    (reg.root / ".well-known" / "did.json").write_text(dump(registry_did_doc(keys)))
     head = digest(entries[-1]) if entries else ""
-    index = {"standard": STANDARD, "registry": REGISTRY, "count": len(current),
-             "entries": len(entries), "head": head, "keys": KEYS_URL,
-             "records": [{"aiid": r["aiid"], "name": r["name"], "kind": r["kind"],
-                          "status": r["status"], "registered_at": r["registered_at"],
+    index = {"standard": STANDARD, "spec": SPEC, "registry": REGISTRY, "did": DID,
+             "count": len(current), "entries": len(entries), "head": head, "keys": KEYS_URL,
+             "log": REGISTRY + "/registry/log.jsonl", "anchors": REGISTRY + "/registry/anchors.json",
+             "records": [{"aiid": r["aiid"], "did": agent_did(r["aiid"]), "name": r["name"],
+                          "kind": r["kind"], "status": r["status"], "registered_at": r["registered_at"],
                           "url": f"{REGISTRY}/registry/v1/{number(r['aiid'])}.json"}
                          for r in current]}
-    (reg.root / "registry" / "registry.json").write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n")
+    (reg.root / "registry" / "registry.json").write_text(dump(index))
     (reg.root / "registry" / "index.html").write_text(registry_page(current, head))
-    for src in sorted((reg.root / "site").glob("*.html")):
+    site = reg.root / "site"
+    pages = []
+    for src in sorted(site.rglob("*.html")):
         # each source: a first line <!-- title | description -->, then the body
+        rel = src.relative_to(site)
         first, _, body = src.read_text().partition("\n")
         title, _, desc = first.strip().removeprefix("<!--").removesuffix("-->").partition("|")
         body = body.replace("{{count}}", str(len(current))).replace("{{head}}", esc(head))
-        out = page(title.strip(), body, desc.strip())
-        if src.name == "404.html":   # served at any depth: its links must start at the root
+        out = page(title.strip(), body, desc.strip(), depth=len(rel.parts) - 1)
+        if rel.name == "404.html":   # served at any depth: its links must start at the root
             out = re.sub(r'(href|src)="(?!https?:|mailto:|#|/)', r'\1="/', out)
-        (reg.root / src.name).write_text(out)
-    pages = [p.name for p in sorted((reg.root / "site").glob("*.html")) if p.name != "404.html"]
+        for name in [str(rel)] + ALIASES.get(str(rel), []):
+            target = reg.root / name
+            if target.parent.exists() and any(f.name.lower() == target.name.lower() != f.name
+                                              for f in target.parent.iterdir()):
+                # on a case-insensitive disk this would overwrite an archived page
+                raise SystemExit(f"site/{rel} would collide with another file named like {name}")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(out)
+            if rel.name != "404.html":
+                pages.append(name.removesuffix("index.html"))
     urls = ([f"{REGISTRY}/{p}" for p in pages] + [f"{REGISTRY}/registry/index.html"]
             + [f"{REGISTRY}/registry/v1/{number(r['aiid'])}.html" for r in current])
     (reg.root / "sitemap.xml").write_text(
@@ -454,6 +633,8 @@ def build(reg: Registry) -> int:
 # --- command line ----------------------------------------------------------------------
 
 def load_target(target: str) -> dict:
+    if target.startswith(DID_AGENT):
+        target = from_did(target)
     if target.startswith("aiid:"):
         return fetch(f"{REGISTRY}/registry/v1/{number(target)}.json")
     if target.startswith(("http://", "https://")):
@@ -465,7 +646,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="aiid", description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     v = sub.add_parser("verify", help="check a record's signature")
-    v.add_argument("target", help="aiid:NNNNNNNNNNNNNN, a URL or a file")
+    v.add_argument("target", help="aiid:NNNNNNNNNNNNNN, did:web:aiagentid.org:agent:NNNNNNNNNNNNNN, a URL or a file")
     vl = sub.add_parser("verify-log", help="replay the registry chain")
     vl.add_argument("--root", help="a local copy of the registry (default: aiagentid.org)")
     kg = sub.add_parser("keygen", help="make a key pair for a self-declared record")

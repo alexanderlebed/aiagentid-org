@@ -1,10 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://aiagentid.org/about.html</loc></url>
+<url><loc>https://aiagentid.org/changes.html</loc></url>
 <url><loc>https://aiagentid.org/compare.html</loc></url>
-<url><loc>https://aiagentid.org/index.html</loc></url>
+<url><loc>https://aiagentid.org/ext/a2a/v1.html</loc></url>
+<url><loc>https://aiagentid.org/how.html</loc></url>
+<url><loc>https://aiagentid.org/</loc></url>
+<url><loc>https://aiagentid.org/keys/</loc></url>
 <url><loc>https://aiagentid.org/register.html</loc></url>
+<url><loc>https://aiagentid.org/schema/</loc></url>
+<url><loc>https://aiagentid.org/spec-1.0.html</loc></url>
 <url><loc>https://aiagentid.org/spec.html</loc></url>
+<url><loc>https://aiagentid.org/spec-1.1.html</loc></url>
+<url><loc>https://aiagentid.org/status.html</loc></url>
 <url><loc>https://aiagentid.org/verify.html</loc></url>
 <url><loc>https://aiagentid.org/registry/index.html</loc></url>
 <url><loc>https://aiagentid.org/registry/v1/00000000000001.html</loc></url>

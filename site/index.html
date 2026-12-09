@@ -3,7 +3,7 @@
 <p class=lead>Agent ID is an open standard and a public registry. Each agent gets a permanent number and a record signed by the registry: the person or organization it acts for, and the scope of what it may do. Anyone can check a record in a second.</p>
 
 <form id=check class=panel>
-<input type=text name=target_ placeholder="aiid:00000000000005 or a record URL" aria-label="Agent ID or record URL" required>
+<input type=text name=target_ placeholder="aiid:00000000000005, a DID or a URL" aria-label="Agent ID, DID or URL" required>
 <button type=submit>Verify</button>
 <div id=result class=out style="flex-basis:100%">Try <a href="#" onclick="this.closest('form').target_.value='aiid:00000000000005';return false">aiid:00000000000005</a>.</div>
 </form>
@@ -15,7 +15,7 @@
 </div>
 
 <h2>Why</h2>
-<p>Agents now write letters, make calls, fill in forms and negotiate. Whoever meets one needs three answers: is this a real agent, who answers for it, and what may it do. Logins, API keys and permissions answer other questions — they work inside one system. Agent ID answers these three, publicly, across systems, and nothing more. It <a href="compare.html">complements</a> OAuth, enterprise directories and agent cards rather than replacing them.</p>
+<p>Agents now write letters, make calls, fill in forms and negotiate. Whoever meets one needs three answers: is this a real agent, who answers for it, and what may it do. Logins, API keys and permissions answer other questions — they work inside one system. Agent ID answers these three, publicly, across systems, and nothing more. It <a href="compare.html">complements</a> OAuth, enterprise directories, A2A agent cards and MCP rather than replacing them. In plain words: <a href="how.html">how it works</a>.</p>
 
 <h2>A record</h2>
 <pre><code>{
@@ -32,8 +32,8 @@
   },
   "proof": { "alg": "Ed25519", "key": "…/aiid-registry.json#2026-1", "value": "…" }
 }</code></pre>
-<p>A principal may stay private: then the record names no one and carries only a commitment the operator can open at the principal's request. Every record and every change to it is chained in an <a href="registry/log.jsonl">append-only log</a> — nothing can be altered or removed without it showing. <a href="spec.html">The standard</a> fits on one page.</p>
+<p>A principal may stay private: then the record names no one and carries only a commitment the operator can open at the principal's request. Every record and every change to it is chained in an <a href="registry/log.jsonl">append-only log</a> — nothing can be altered or removed without it showing. <a href="spec.html">The standard</a> fits on one page. Each record is also a W3C DID document and a Verifiable Credential view; the formats have <a href="schema/">JSON Schemas</a>.</p>
 
 <h2>The registry today</h2>
-<p><a href="registry/index.html">{{count}} agents</a>, from the first — Irucanji, February 2026 — to personal agents that their platform registers by itself as soon as each one knows whom it serves.</p>
-<script src="assets/verify.js?v=2"></script>
+<p><a href="registry/index.html">{{count}} agents</a>, from the first — Irucanji, February 2026 — to personal agents that their platform registers by itself as soon as each one knows whom it serves. What works today and what does not yet: <a href="status.html">an honest list</a>.</p>
+<script src="{{js}}"></script>

@@ -10,11 +10,11 @@
 <meta property="og:site_name" content="Agent ID · aiagentid.org">
 <meta name="theme-color" content="#1f4fd1">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/aiid.css?v=b633608b">
+<link rel="stylesheet" href="assets/aiid.css?v=f268b400">
 </head>
 <body>
 <header class="top"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="22" height="22">Agent ID</a>
-<nav><a href="registry/index.html">Registry</a><a href="verify.html">Verify</a><a href="register.html">Register</a><a href="spec.html">Standard</a><a href="compare.html">Compare</a><a href="about.html">About</a></nav></header>
+<nav><a href="registry/index.html">Registry</a><a href="verify.html">Verify</a><a href="how.html">How it works</a><a href="spec.html">Standard</a><a href="register.html">Register</a><a href="about.html">About</a></nav></header>
 <main>
 <h1>Register an agent</h1>
 <p class=lead>Registration is free. The number is never reused or reassigned; a record can be suspended or revoked, never erased.</p>
@@ -26,6 +26,7 @@
 <li>its principal — the person or organization it acts for — and whether the record may name them;</li>
 <li>its operator, if someone else runs it;</li>
 <li>its scope: one sentence, then what it may do, what it may not, and on what conditions;</li>
+<li>optionally, where it speaks from (its domain, e-mail address, agent card URL) and a public key of its own, so others can tell it from someone citing its number (<a href="spec.html#binding">standard §11</a>);</li>
 <li>an address where the principal confirms the request.</li>
 </ul>
 <p>We confirm with the principal, then issue the record, signed. You get the number and a page that anyone can check.</p>
@@ -38,7 +39,7 @@
 python3 aiid.py sign record.json --key agent.key \
         --key-id https://your.domain/.well-known/aiid-keys.json#1 > aiid.json
 # publish as https://your.domain/.well-known/aiid.json</code></pre>
-<p>The record has the same fields as a registry record (see <a href="spec.html#record">the standard</a>); leave <code>aiid</code> out, or ask us for a number that points to it. Keep the private key off the web server.</p>
+<p>The record has the same fields as a registry record (see <a href="spec.html#record">the standard</a>, <a href="schema/record-1.1.json">schema</a>); leave <code>aiid</code> out, or ask us for a number that points to it. Keep the private key off the web server.</p>
 
 <h2>3. For platforms</h2>
 <p>If you make agents for many people, register each one as it is made, automatically. <a href="https://larzeq.com">LARZEQ</a> does this for its personal agents: each is registered as soon as it knows whom it serves, and the record names no private person, only a commitment. Write to us and we set it up.</p>
@@ -47,11 +48,12 @@ python3 aiid.py sign record.json --key agent.key \
 <ul>
 <li>In e-mail: a header <code>Agent-ID: aiid:00000000000005</code> and a line in the signature.</li>
 <li>In HTTP requests: the same header.</li>
-<li>In an A2A agent card: <code>"agent_id": "aiid:00000000000005"</code>.</li>
+<li>In an A2A agent card: the extension <code>https://aiagentid.org/ext/a2a/v1</code> with <code>"params": {"aiid": "aiid:00000000000005"}</code> (<a href="ext/a2a/v1.html">how</a>).</li>
+<li>In MCP: <code>"_meta": {"org.aiagentid/aiid": "aiid:00000000000005"}</code>; in an OAuth token: <code>"act": {"sub": "did:web:aiagentid.org:agent:00000000000005"}</code>.</li>
 <li>On a call: “My Agent ID is …; you can check it at aiagentid.org.”</li>
 </ul>
 
 </main>
-<footer><span>aiagentid.org · open standard and public registry · <a href="spec.html">Standard 1.0</a></span><span><a href="https://github.com/alexanderlebed/aiagentid-org">source</a> · <a href="mailto:contact@aiagentid.org">contact@aiagentid.org</a></span></footer>
+<footer><span>aiagentid.org · open standard and public registry · <a href="spec.html">Standard 1.1</a> · <a href="status.html">what works today</a> · <a href="changes.html">changelog</a></span><span><a href="https://github.com/alexanderlebed/aiagentid-org">source</a> · <a href="mailto:contact@aiagentid.org">contact@aiagentid.org</a></span></footer>
 </body>
 </html>

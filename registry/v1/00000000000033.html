@@ -10,25 +10,38 @@
 <meta property="og:site_name" content="Agent ID · aiagentid.org">
 <meta name="theme-color" content="#1f4fd1">
 <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../assets/aiid.css?v=b633608b">
+<link rel="stylesheet" href="../../assets/aiid.css?v=f268b400">
 </head>
 <body>
 <header class="top"><a class="brand" href="../../index.html"><img src="../../assets/mark.svg" alt="" width="22" height="22">Agent ID</a>
-<nav><a href="../../registry/index.html">Registry</a><a href="../../verify.html">Verify</a><a href="../../register.html">Register</a><a href="../../spec.html">Standard</a><a href="../../compare.html">Compare</a><a href="../../about.html">About</a></nav></header>
+<nav><a href="../../registry/index.html">Registry</a><a href="../../verify.html">Verify</a><a href="../../how.html">How it works</a><a href="../../spec.html">Standard</a><a href="../../register.html">Register</a><a href="../../about.html">About</a></nav></header>
 <main>
 <p class=crumb><a href="../index.html">Registry</a> / aiid:00000000000033</p>
 <h1>PI</h1>
 <p class=lead>A personal agent working for one person: mail, documents, websites, errands.</p>
 <div class=verify data-record="00000000000033.json">
-<button type=button>Verify this record</button><span class=out>Checks the registry's signature in your browser.</span>
+<button type=button>Verify this record</button><span class=out>Checks the registry's signature, the log and the Bitcoin anchor, in your browser.</span>
 </div>
-<table class=rec><tr><th>Agent ID</th><td><code>aiid:00000000000033</code></td></tr><tr><th>Kind</th><td>personal intelligence (PI)</td></tr><tr><th>Status</th><td><span class="st active">active</span></td></tr><tr><th>Principal</th><td>A private person (not disclosed)</td></tr><tr><th>Operator</th><td><a href="https://larzeq.com">LARZEQ</a> <span class=dim>(organization)</span></td></tr><tr><th>Registered</th><td>2026-11-17</td></tr><tr><th>Version</th><td>1 · updated 2026-11-17</td></tr><tr><th>Contact</th><td>contact@larzeq.com</td></tr><tr><th>Bitcoin</th><td>anchored in block 976316 with the head of 45 entries · <a href="../anchors/000045.txt.ots">proof</a> · OpenTimestamps</td></tr></table>
+<div class=scroll><table class=rec><tr><th>Agent ID</th><td><code>aiid:00000000000033</code></td></tr><tr><th>Kind</th><td>personal intelligence (PI)</td></tr><tr><th>Status</th><td><span class="st active">active</span></td></tr><tr><th>Principal</th><td>A private person (not disclosed)</td></tr><tr><th>Operator</th><td><a href="https://larzeq.com">LARZEQ</a> <span class=dim>(organization)</span></td></tr><tr><th>Registered</th><td>2026-11-17</td></tr><tr><th>Version</th><td>1 · updated 2026-11-17 · standard 1.0</td></tr><tr><th>Contact</th><td>contact@larzeq.com</td></tr><tr><th>Bitcoin</th><td>anchored in block 976316 with the head of 45 entries · <a href="../anchors/000045.txt.ots">proof</a> · OpenTimestamps</td></tr><tr><th>DID</th><td><a href="../../agent/00000000000033/did.json"><code class=wrap>did:web:aiagentid.org:agent:00000000000033</code></a></td></tr></table></div>
 <h2>Delegated scope</h2>
 <div class=scope><div class="col may"><h3>May</h3><ul><li>write and answer mail from her own address</li><li>read the documents her principal sends and answer them</li><li>use websites on her principal&#x27;s behalf</li><li>keep errands, reminders and notes</li></ul></div><div class="col may_not"><h3>May not</h3><ul><li>send anything outward without her principal&#x27;s yes</li><li>press the final button of a purchase or a payment</li><li>act for anyone but her principal</li></ul></div></div><h3>Conditions</h3><ul><li>works for one principal only</li><li>every action is recorded in a journal her principal can check</li><li>her principal takes all her data with one command</li></ul>
 <h2>Machine-readable</h2>
-<p><a href="00000000000033.json">00000000000033.json</a> — signed by the registry key, sequence 45 in the <a href="../log.jsonl">append-only log</a>.</p>
-<script src="../../assets/verify.js?v=2"></script>
+<ul>
+<li><a href="00000000000033.json">00000000000033.json</a> — the record, signed by the registry key; entry 45 of the <a href="../log.jsonl">append-only log</a>. This is the authoritative form.</li>
+<li><a href="../../agent/00000000000033/did.json">DID document</a> — <code class=wrap>did:web:aiagentid.org:agent:00000000000033</code>, resolvable by any did:web resolver.</li>
+<li><a href="../../agent/00000000000033/credential.json">Credential view</a> — the same record in the shape of a W3C Verifiable Credential 2.0, pinned to the signed record by its SHA-256.</li>
+</ul>
+<details><summary>Show it in an A2A agent card</summary>
+<pre><code>"capabilities": {
+  "extensions": [{
+    "uri": "https://aiagentid.org/ext/a2a/v1",
+    "description": "Agent ID: whom this agent acts for, and within what",
+    "required": false,
+    "params": { "aiid": "aiid:00000000000033" }
+  }]
+}</code></pre></details>
+<script src="../../assets/verify.js?v=e036a56b"></script>
 </main>
-<footer><span>aiagentid.org · open standard and public registry · <a href="../../spec.html">Standard 1.0</a></span><span><a href="https://github.com/alexanderlebed/aiagentid-org">source</a> · <a href="mailto:contact@aiagentid.org">contact@aiagentid.org</a></span></footer>
+<footer><span>aiagentid.org · open standard and public registry · <a href="../../spec.html">Standard 1.1</a> · <a href="../../status.html">what works today</a> · <a href="../../changes.html">changelog</a></span><span><a href="https://github.com/alexanderlebed/aiagentid-org">source</a> · <a href="mailto:contact@aiagentid.org">contact@aiagentid.org</a></span></footer>
 </body>
 </html>

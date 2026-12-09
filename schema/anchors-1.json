@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aiagentid.org/schema/anchors-1.json",
+  "title": "Agent ID Bitcoin anchors",
+  "description": "/registry/anchors.json: each head of the log stamped through OpenTimestamps (standard §5).",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "entries",
+      "head",
+      "text",
+      "proof",
+      "network",
+      "via",
+      "stamped_at",
+      "status"
+    ],
+    "properties": {
+      "entries": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "head": {
+        "type": "string",
+        "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "text": {
+        "type": "string"
+      },
+      "proof": {
+        "type": "string"
+      },
+      "network": {
+        "const": "Bitcoin"
+      },
+      "via": {
+        "const": "OpenTimestamps"
+      },
+      "stamped_at": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "bitcoin"
+        ]
+      },
+      "block": {
+        "type": "integer"
+      }
+    }
+  }
+}

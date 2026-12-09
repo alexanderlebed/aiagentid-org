@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aiagentid.org/schema/keyset-1.json",
+  "title": "Agent ID key set",
+  "description": "/.well-known/aiid-registry.json, or a self-declarer's /.well-known/aiid-keys.json (standard §4).",
+  "type": "object",
+  "required": [
+    "keys"
+  ],
+  "properties": {
+    "registry": {
+      "type": "string",
+      "format": "uri"
+    },
+    "standard": {
+      "type": "string"
+    },
+    "keys": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/key"
+      }
+    }
+  },
+  "$defs": {
+    "key": {
+      "type": "object",
+      "required": [
+        "id",
+        "alg",
+        "public"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "alg": {
+          "const": "Ed25519"
+        },
+        "public": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{43}$",
+          "description": "32 raw bytes, base64url without padding"
+        },
+        "since": {
+          "type": "string"
+        },
+        "jwk": {
+          "type": "object",
+          "required": [
+            "kty",
+            "crv",
+            "x"
+          ],
+          "properties": {
+            "kty": {
+              "const": "OKP"
+            },
+            "crv": {
+              "const": "Ed25519"
+            },
+            "x": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

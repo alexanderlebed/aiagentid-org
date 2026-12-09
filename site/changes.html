@@ -1,0 +1,24 @@
+<!-- Changes — Agent ID | What changed in the Agent ID standard, registry and site, version by version. -->
+<h1>Changelog</h1>
+<p>Agent ID: the standard, the registry and this site. Newest first. Published versions are never edited; each change is a new version. Registry records themselves are logged in <code>registry/log.jsonl</code>, not here.</p>
+<h2>1.1 — 9 December 2026</h2>
+<p>Standard 1.1 (<a href="spec.html"><code>spec.html</code></a>, also <a href="spec-1.1.html"><code>spec-1.1.html</code></a>). Adds to 1.0, changes nothing in it: every 1.0 record and signature stays valid. 1.0 is kept at <a href="spec-1.0.html"><code>spec-1.0.html</code></a>.</p>
+<ul>
+<li><b>DID form</b> of every Agent ID: <code>did:web:aiagentid.org:agent:&lt;number&gt;</code>, and of the registry: <code>did:web:aiagentid.org</code>. DID documents are published at <code>/agent/&lt;number&gt;/did.json</code> and <code>/.well-known/did.json</code>.</li>
+<li><b>Credential view</b>: each record in the shape of a W3C Verifiable Credential 2.0 at <code>/agent/&lt;number&gt;/credential.json</code>, pinned to the signed record by SHA-256. It carries no proof of its own.</li>
+<li><b>New optional record fields</b> <code>channels</code> (where the agent speaks from) and <code>keys</code> (the agent's own Ed25519 keys), so that a verifier can tell the agent from someone citing its number (§11). A record that uses them declares <code>"standard": "aiid/1.1"</code>.</li>
+<li><b>Presenting an Agent ID</b> (§10): the A2A extension <code>https://aiagentid.org/ext/a2a/v1</code> replaces the <code>agent_id</code> card field of 1.0 (A2A has no such field; verifiers still read it); MCP <code>_meta</code> key <code>org.aiagentid/aiid</code>; the OAuth <code>act</code> claim (RFC 8693).</li>
+<li>Key set entries may carry the key as a JWK (RFC 8037); the registry key now does. The key itself is unchanged.</li>
+<li>Self-declared records: the places <code>/.well-known/aiid.json</code> and <code>/.well-known/aiid-keys.json</code> are now in the standard.</li>
+<li>Verifiers must ignore fields they do not know (§3). Security and privacy considerations (§13).</li>
+<li><b>JSON Schemas</b> in <code>schema/</code> for the record (1.0 and 1.1), key set, registry index, anchors and the A2A extension.</li>
+<li><b>Verification in the browser</b> now also replays the whole log, finds the record in it and checks that the head covering it is the one stamped in Bitcoin; it accepts DIDs, credential views and A2A agent cards.</li>
+<li>New pages: How it works (<a href="how.html"><code>how.html</code></a>), What works today (<a href="status.html"><code>status.html</code></a>), the A2A extension, schemas, this changelog (<a href="changes.html"><code>changes.html</code></a>). Compare rewritten as a decision table with dates. Dark mode; readable down to 320 px.</li>
+<li><code>/keys/</code> is built with the rest of the site; the ZEQ export key on it is unchanged.</li>
+<li>Decision record with sources: <a href="https://github.com/alexanderlebed/aiagentid-org/blob/main/ALIGNMENT.md"><code>ALIGNMENT.md</code></a>.</li>
+<li><code>tools/aiid.py</code>: builds the DID documents and credential views; <code>issue</code> and <code>update</code> accept <code>channels</code> and <code>keys</code>; <code>verify</code> accepts a DID.</li>
+</ul>
+<h2>1.0 — 31 October 2026</h2>
+<p>Ed25519 signatures over canonical JSON (RFC 8785); an append-only, hash-chained log; status (active, suspended, revoked); private principals behind a commitment; self-declared records on one's own domain; verification in the browser and from the command line; the head of the log anchored in Bitcoin through OpenTimestamps. Records 1–4 of February re-issued, signed.</p>
+<h2>0.1–0.3 — February 2026</h2>
+<p>The concept and the founding declarations: persistent agent identity, a principal who answers for the agent, a declared scope; unsigned records 1–4 and the first delegation record. Kept unchanged at their addresses (<a href="about.html#archive"><code>about.html#archive</code></a>); their own changelog is <a href="CHANGELOG.html"><code>CHANGELOG.html</code></a>.</p>

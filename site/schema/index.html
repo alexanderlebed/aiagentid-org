@@ -1,0 +1,18 @@
+<!-- Schemas — Agent ID | JSON Schemas (draft 2020-12) for Agent ID records, key sets, the registry index, the Bitcoin anchors and the A2A extension. -->
+<h1>Machine-readable formats</h1>
+<p class=lead>JSON Schemas (draft 2020-12) for every file the registry publishes. Every entry of the registry log is checked against them.</p>
+<div class=scroll><table class=list>
+<thead><tr><th>Schema</th><th>Describes</th><th>Example</th></tr></thead><tbody>
+<tr><td><a href="record-1.1.json">record-1.1.json</a></td><td>A record, standard 1.1 (accepts 1.0 records)</td><td><a href="../registry/v1/00000000000005.json">a record</a></td></tr>
+<tr><td><a href="record-1.0.json">record-1.0.json</a></td><td>A record, standard 1.0</td><td><a href="../registry/log.jsonl">every log entry</a></td></tr>
+<tr><td><a href="keyset-1.json">keyset-1.json</a></td><td>A key set: the registry's, or a self-declarer's</td><td><a href="../.well-known/aiid-registry.json">registry key set</a></td></tr>
+<tr><td><a href="registry-index-1.json">registry-index-1.json</a></td><td>The registry index</td><td><a href="../registry/registry.json">registry.json</a></td></tr>
+<tr><td><a href="anchors-1.json">anchors-1.json</a></td><td>The Bitcoin anchors of the log</td><td><a href="../registry/anchors.json">anchors.json</a></td></tr>
+<tr><td><a href="a2a-extension-v1.json">a2a-extension-v1.json</a></td><td>The entry in an A2A agent card</td><td><a href="../ext/a2a/v1.html">extension</a></td></tr>
+</tbody></table></div>
+<h2>Standard shapes</h2>
+<ul>
+<li>DID documents (W3C DID 1.0): <a href="../.well-known/did.json">the registry</a>, <code>/agent/&lt;number&gt;/did.json</code> for each agent.</li>
+<li>Credential views (W3C VC Data Model 2.0): <code>/agent/&lt;number&gt;/credential.json</code>.</li>
+</ul>
+<p class=dim>The February 2026 drafts had their own schema, <a href="agent.json">agent.json</a>, and admission criteria (<a href="../CRITERIA_v1.0.json">CRITERIA_v1.0.json</a>). They describe the unsigned records of February and are kept unchanged; current records do not follow them.</p>

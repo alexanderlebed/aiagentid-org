@@ -3,38 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agent ID compared</title>
-<meta name="description" content="How Agent ID relates to DIDs and Verifiable Credentials, Microsoft Entra Agent ID, A2A agent cards, ERC-8004 and OAuth.">
-<meta property="og:title" content="Agent ID compared">
-<meta property="og:description" content="How Agent ID relates to DIDs and Verifiable Credentials, Microsoft Entra Agent ID, A2A agent cards, ERC-8004 and OAuth.">
+<title>How Agent ID fits with the rest</title>
+<meta name="description" content="Agent ID next to W3C DIDs and Verifiable Credentials, A2A, MCP, OAuth, JOSE, transparency logs, the EU AI Act and eIDAS 2.0 — what we adopt, and why.">
+<meta property="og:title" content="How Agent ID fits with the rest">
+<meta property="og:description" content="Agent ID next to W3C DIDs and Verifiable Credentials, A2A, MCP, OAuth, JOSE, transparency logs, the EU AI Act and eIDAS 2.0 — what we adopt, and why.">
 <meta property="og:site_name" content="Agent ID · aiagentid.org">
 <meta name="theme-color" content="#1f4fd1">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/aiid.css?v=b633608b">
+<link rel="stylesheet" href="assets/aiid.css?v=f268b400">
 </head>
 <body>
 <header class="top"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="22" height="22">Agent ID</a>
-<nav><a href="registry/index.html">Registry</a><a href="verify.html">Verify</a><a href="register.html">Register</a><a href="spec.html">Standard</a><a href="compare.html">Compare</a><a href="about.html">About</a></nav></header>
+<nav><a href="registry/index.html">Registry</a><a href="verify.html">Verify</a><a href="how.html">How it works</a><a href="spec.html">Standard</a><a href="register.html">Register</a><a href="about.html">About</a></nav></header>
 <main>
 <h1>How it fits with the rest</h1>
-<p class=lead>Agent ID answers one narrow question in public — whom an agent acts for, within what. The systems below answer neighbouring questions; an agent can, and usually should, have both.</p>
-<div class=scroll><table class=list>
-<thead><tr><th>System</th><th>What it does</th><th>With Agent ID</th></tr></thead>
+<p class=lead>Agent ID answers one narrow question in public — whom an agent acts for, within what. The standards below answer neighbouring questions. For each: what it is, as of December 2026, and what Agent ID 1.1 takes from it.</p>
+
+<div class=scroll><table class="list grid">
+<thead><tr><th>Standard</th><th>What it is</th><th>Decision in 1.1</th></tr></thead>
 <tbody>
-<tr><td><b>OAuth 2.0, OpenID Connect</b></td><td>Authenticates a session and grants an app access to an API on someone's behalf.</td><td>Works inside one service and expires with the token. Agent ID is the public, lasting statement of whom the agent serves; a token can carry the aiid.</td></tr>
-<tr><td><b>Microsoft Entra Agent ID</b></td><td>Gives agents identities in an organization's Entra directory, to manage and secure their access there.</td><td>Private to that tenant. An Entra-managed agent can hold an aiid so that people outside the organization can check it too.</td></tr>
-<tr><td><b>A2A agent card</b></td><td>Describes an agent to other agents: its endpoint, skills and how to talk to it.</td><td>Says what the agent can do, not whom it answers to, and is signed by no one else. Put <code>"agent_id"</code> in the card; the record holds the principal and the scope.</td></tr>
-<tr><td><b>W3C DIDs and Verifiable Credentials</b></td><td>General decentralized identifiers and signed claims about any subject.</td><td>Agent ID is narrower and simpler: one record format, plain JSON, one signature, no DID method to choose. Expressing a record as a Verifiable Credential is on the roadmap.</td></tr>
-<tr><td><b>ERC-8004 (Ethereum)</b></td><td>Proposed on-chain registries of agent identity, reputation and validation.</td><td>Needs a wallet and a chain. Agent ID needs a URL and a signature; a record may still be anchored to any chain (records 1 and 2 are anchored on Polygon).</td></tr>
+<tr><td><b>W3C DID</b><br><span class=dim>DID 1.0, Recommendation 2022; 1.1 at Candidate Recommendation since March 2026; did:web is a community method</span></td><td>Identifiers that resolve to a document of keys and services.</td><td><b>Adopted as a second form.</b> Every agent is <code>did:web:aiagentid.org:agent:&lt;number&gt;</code>, the registry is <code>did:web:aiagentid.org</code>. did:web because it needs nothing but this website, as the registry already does; no blockchain DID method.</td></tr>
+<tr><td><b>W3C Verifiable Credentials 2.0</b><br><span class=dim>Recommendation, May 2025, with Data Integrity (eddsa-jcs-2022) and JOSE/COSE securing</span></td><td>Signed claims about a subject, held in wallets.</td><td><b>Mapped, not yet secured.</b> Each record has a credential view; it pins the signed record by digest. A proof of its own (eddsa-jcs-2022, the same Ed25519 and JCS the records use) needs the registry key at issue time — the next step, not done.</td></tr>
+<tr><td><b>A2A</b><br><span class=dim>Agent2Agent 1.0 (March 2026), Agentic AI Foundation / Linux Foundation</span></td><td>Agents describe themselves in an agent card at <code>/.well-known/agent-card.json</code>.</td><td><b>Adopted, corrected.</b> 1.0 told agents to add a field <code>agent_id</code>, which A2A does not have. 1.1 uses A2A's own extension mechanism: <a href="ext/a2a/v1.html">https://aiagentid.org/ext/a2a/v1</a>. A card's domain can be matched against the record's <code>channels</code>.</td></tr>
+<tr><td><b>MCP</b><br><span class=dim>Model Context Protocol, revision 2026-07-28, Agentic AI Foundation</span></td><td>How AI applications connect to tools and data; authorization by OAuth 2.1.</td><td><b>Mapped.</b> The ID travels in <code>_meta</code> as <code>org.aiagentid/aiid</code>; an MCP server URL can be a channel. No change to MCP needed.</td></tr>
+<tr><td><b>OAuth 2.x, token exchange</b><br><span class=dim>RFC 8693; OAuth 2.1 draft; agent-specific drafts are individual and unadopted</span></td><td>Delegated access to APIs; <code>act</code> names who acts for the subject.</td><td><b>Mapped.</b> A token for an agent names it in <code>act.sub</code> by its DID. Agent ID stays out of access control: the token grants, the record declares.</td></tr>
+<tr><td><b>JOSE / JWS, Ed25519</b><br><span class=dim>RFC 7515, RFC 8037, RFC 8032; RFC 9864 (Oct 2025) names the algorithm "Ed25519"</span></td><td>Signatures and keys in JSON.</td><td><b>Aligned, format kept.</b> Records keep their signature over canonical JSON (RFC 8785), so every existing signature stays valid; keys are also given as JWK. The algorithm name "Ed25519" already matches RFC 9864.</td></tr>
+<tr><td><b>Transparency logs</b><br><span class=dim>Certificate Transparency (RFC 9162), C2SP checkpoints and witnesses, SCITT (RFC 9943, June 2026)</span></td><td>Append-only logs with signed heads, inclusion proofs and outside witnesses.</td><td><b>Partly.</b> The registry's chain is append-only and anchored in Bitcoin; anyone can replay it. Missing: Merkle inclusion proofs and co-signing witnesses — worth it when the log grows or other registries join.</td></tr>
+<tr><td><b>EU AI Act, Article 50</b><br><span class=dim>Regulation 2024/1689; applies since 2 August 2026; not postponed by the 2026 omnibus</span></td><td>People must be told when they interact with an AI system; AI-generated content must be marked.</td><td><b>Supports, does not certify.</b> An agent that states its Agent ID discloses that it is an agent and for whom it works. Whether a given use complies is for its provider and the law.</td></tr>
+<tr><td><b>eIDAS 2.0, EUDI Wallet</b><br><span class=dim>Regulation 2024/1183; wallets due in every Member State by the end of 2026; SD-JWT VC and ISO mdoc</span></td><td>Proves who a person or a company is.</td><td><b>Not adopted yet.</b> It could one day confirm the principal at registration. Agent ID does not hold personal identity data and does not issue to wallets.</td></tr>
+<tr><td><b>Microsoft Entra Agent ID and similar directories</b></td><td>Agent identities inside one organization's directory, for access.</td><td>Complementary: private to a tenant. An Entra-managed agent can hold an aiid so that people outside can check it.</td></tr>
+<tr><td><b>ERC-8004 (Ethereum)</b></td><td>Proposed on-chain registries of agent identity, reputation and validation.</td><td>Not adopted: needs a wallet and a chain. A record may still be anchored on any chain (records 1 and 2 are anchored on Polygon).</td></tr>
 </tbody></table></div>
-<h2>What Agent ID does not do</h2>
+
+<h2>What stayed as it was, on purpose</h2>
 <ul>
-<li>It does not log anyone in and gives no access to anything.</li>
-<li>It does not rate or certify behaviour.</li>
-<li>It does not make the principal liable for what the agent does outside its declared scope — that is the point of declaring it.</li>
+<li><b>The record format and its signature.</b> Changing them would have broken every published record. 1.1 only adds.</li>
+<li><b>The <code>aiid:</code> number</b> stays the primary identifier; the DID is a second spelling of it.</li>
+<li><b>No access control, no ratings.</b> Agent ID declares; other systems grant and judge.</li>
 </ul>
+<p>Sources and the full decision record: <a href="https://github.com/alexanderlebed/aiagentid-org/blob/main/ALIGNMENT.md">ALIGNMENT.md</a>. What works and what does not: <a href="status.html">status</a>.</p>
 
 </main>
-<footer><span>aiagentid.org · open standard and public registry · <a href="spec.html">Standard 1.0</a></span><span><a href="https://github.com/alexanderlebed/aiagentid-org">source</a> · <a href="mailto:contact@aiagentid.org">contact@aiagentid.org</a></span></footer>
+<footer><span>aiagentid.org · open standard and public registry · <a href="spec.html">Standard 1.1</a> · <a href="status.html">what works today</a> · <a href="changes.html">changelog</a></span><span><a href="https://github.com/alexanderlebed/aiagentid-org">source</a> · <a href="mailto:contact@aiagentid.org">contact@aiagentid.org</a></span></footer>
 </body>
 </html>

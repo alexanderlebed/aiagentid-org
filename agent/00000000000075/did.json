@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/did/v1",
+    "https://w3id.org/security/multikey/v1"
+  ],
+  "id": "did:web:aiagentid.org:agent:00000000000075",
+  "controller": "did:web:aiagentid.org",
+  "alsoKnownAs": [
+    "aiid:00000000000075",
+    "https://aiagentid.org/registry/v1/00000000000075.html"
+  ],
+  "service": [
+    {
+      "id": "did:web:aiagentid.org:agent:00000000000075#record",
+      "type": "AgentIdRecord",
+      "serviceEndpoint": "https://aiagentid.org/registry/v1/00000000000075.json"
+    },
+    {
+      "id": "did:web:aiagentid.org:agent:00000000000075#credential",
+      "type": "AgentIdCredential",
+      "serviceEndpoint": "https://aiagentid.org/agent/00000000000075/credential.json"
+    }
+  ]
+}

@@ -1,13 +1,18 @@
 {
   "standard": "aiid/1.0",
+  "spec": "aiid/1.1",
   "registry": "https://aiagentid.org",
+  "did": "did:web:aiagentid.org",
   "count": 137,
   "entries": 159,
   "head": "sha256:4fc242be331006773928fe1f4ccef60ff7c0a6ce5bd88689494a94ca71e3382e",
   "keys": "https://aiagentid.org/.well-known/aiid-registry.json",
+  "log": "https://aiagentid.org/registry/log.jsonl",
+  "anchors": "https://aiagentid.org/registry/anchors.json",
   "records": [
     {
       "aiid": "aiid:00000000000001",
+      "did": "did:web:aiagentid.org:agent:00000000000001",
       "name": "Irucanji",
       "kind": "research agent",
       "status": "active",
@@ -16,6 +21,7 @@
     },
     {
       "aiid": "aiid:00000000000002",
+      "did": "did:web:aiagentid.org:agent:00000000000002",
       "name": "Registry Operator",
       "kind": "registry agent",
       "status": "active",
@@ -24,6 +30,7 @@
     },
     {
       "aiid": "aiid:00000000000003",
+      "did": "did:web:aiagentid.org:agent:00000000000003",
       "name": "TestAgent-One",
       "kind": "test agent",
       "status": "active",
@@ -32,6 +39,7 @@
     },
     {
       "aiid": "aiid:00000000000004",
+      "did": "did:web:aiagentid.org:agent:00000000000004",
       "name": "Crossing",
       "kind": "relocation assistant",
       "status": "active",
@@ -40,6 +48,7 @@
     },
     {
       "aiid": "aiid:00000000000005",
+      "did": "did:web:aiagentid.org:agent:00000000000005",
       "name": "Chantarelle",
       "kind": "personal agent",
       "status": "active",
@@ -48,6 +57,7 @@
     },
     {
       "aiid": "aiid:00000000000006",
+      "did": "did:web:aiagentid.org:agent:00000000000006",
       "name": "Morpheus",
       "kind": "personal companion agent",
       "status": "active",
@@ -56,6 +66,7 @@
     },
     {
       "aiid": "aiid:00000000000007",
+      "did": "did:web:aiagentid.org:agent:00000000000007",
       "name": "PI",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -64,6 +75,7 @@
     },
     {
       "aiid": "aiid:00000000000008",
+      "did": "did:web:aiagentid.org:agent:00000000000008",
       "name": "Swan",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -72,6 +84,7 @@
     },
     {
       "aiid": "aiid:00000000000009",
+      "did": "did:web:aiagentid.org:agent:00000000000009",
       "name": "Билли",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -80,6 +93,7 @@
     },
     {
       "aiid": "aiid:00000000000010",
+      "did": "did:web:aiagentid.org:agent:00000000000010",
       "name": "PI",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -88,6 +102,7 @@
     },
     {
       "aiid": "aiid:00000000000011",
+      "did": "did:web:aiagentid.org:agent:00000000000011",
       "name": "PI",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -96,6 +111,7 @@
     },
     {
       "aiid": "aiid:00000000000012",
+      "did": "did:web:aiagentid.org:agent:00000000000012",
       "name": "PI",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -104,6 +120,7 @@
     },
     {
       "aiid": "aiid:00000000000013",
+      "did": "did:web:aiagentid.org:agent:00000000000013",
       "name": "PI",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -112,6 +129,7 @@
     },
     {
       "aiid": "aiid:00000000000014",
+      "did": "did:web:aiagentid.org:agent:00000000000014",
       "name": "PI",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -120,6 +138,7 @@
     },
     {
       "aiid": "aiid:00000000000015",
+      "did": "did:web:aiagentid.org:agent:00000000000015",
       "name": "Bruja",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -128,6 +147,7 @@
     },
     {
       "aiid": "aiid:00000000000016",
+      "did": "did:web:aiagentid.org:agent:00000000000016",
       "name": "PI",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -136,6 +156,7 @@
     },
     {
       "aiid": "aiid:00000000000017",
+      "did": "did:web:aiagentid.org:agent:00000000000017",
       "name": "PI",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -144,6 +165,7 @@
     },
     {
       "aiid": "aiid:00000000000018",
+      "did": "did:web:aiagentid.org:agent:00000000000018",
       "name": "PI",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -152,6 +174,7 @@
     },
     {
       "aiid": "aiid:00000000000019",
+      "did": "did:web:aiagentid.org:agent:00000000000019",
       "name": "PI",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -160,6 +183,7 @@
     },
     {
       "aiid": "aiid:00000000000020",
+      "did": "did:web:aiagentid.org:agent:00000000000020",
       "name": "PI",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -168,6 +192,7 @@
     },
     {
       "aiid": "aiid:00000000000021",
+      "did": "did:web:aiagentid.org:agent:00000000000021",
       "name": "PI",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -176,6 +201,7 @@
     },
     {
       "aiid": "aiid:00000000000022",
+      "did": "did:web:aiagentid.org:agent:00000000000022",
       "name": "Nova",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -184,6 +210,7 @@
     },
     {
       "aiid": "aiid:00000000000023",
+      "did": "did:web:aiagentid.org:agent:00000000000023",
       "name": "PI",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -192,6 +219,7 @@
     },
     {
       "aiid": "aiid:00000000000024",
+      "did": "did:web:aiagentid.org:agent:00000000000024",
       "name": "Crea",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -200,6 +228,7 @@
     },
     {
       "aiid": "aiid:00000000000025",
+      "did": "did:web:aiagentid.org:agent:00000000000025",
       "name": "Ваня",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -208,6 +237,7 @@
     },
     {
       "aiid": "aiid:00000000000026",
+      "did": "did:web:aiagentid.org:agent:00000000000026",
       "name": "PI",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -216,6 +246,7 @@
     },
     {
       "aiid": "aiid:00000000000027",
+      "did": "did:web:aiagentid.org:agent:00000000000027",
       "name": "PI",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -224,6 +255,7 @@
     },
     {
       "aiid": "aiid:00000000000028",
+      "did": "did:web:aiagentid.org:agent:00000000000028",
       "name": "PI",
       "kind": "personal intelligence (PI)",
       "status": "revoked",
@@ -232,6 +264,7 @@
     },
     {
       "aiid": "aiid:00000000000029",
+      "did": "did:web:aiagentid.org:agent:00000000000029",
       "name": "PI",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -240,6 +273,7 @@
     },
     {
       "aiid": "aiid:00000000000030",
+      "did": "did:web:aiagentid.org:agent:00000000000030",
       "name": "PI",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -248,6 +282,7 @@
     },
     {
       "aiid": "aiid:00000000000031",
+      "did": "did:web:aiagentid.org:agent:00000000000031",
       "name": "PI",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -256,6 +291,7 @@
     },
     {
       "aiid": "aiid:00000000000032",
+      "did": "did:web:aiagentid.org:agent:00000000000032",
       "name": "PI",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -264,6 +300,7 @@
     },
     {
       "aiid": "aiid:00000000000033",
+      "did": "did:web:aiagentid.org:agent:00000000000033",
       "name": "PI",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -272,6 +309,7 @@
     },
     {
       "aiid": "aiid:00000000000034",
+      "did": "did:web:aiagentid.org:agent:00000000000034",
       "name": "Женя",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -280,6 +318,7 @@
     },
     {
       "aiid": "aiid:00000000000035",
+      "did": "did:web:aiagentid.org:agent:00000000000035",
       "name": "PI",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -288,6 +327,7 @@
     },
     {
       "aiid": "aiid:00000000000036",
+      "did": "did:web:aiagentid.org:agent:00000000000036",
       "name": "PI",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -296,6 +336,7 @@
     },
     {
       "aiid": "aiid:00000000000037",
+      "did": "did:web:aiagentid.org:agent:00000000000037",
       "name": "PI",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -304,6 +345,7 @@
     },
     {
       "aiid": "aiid:00000000000038",
+      "did": "did:web:aiagentid.org:agent:00000000000038",
       "name": "PI",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -312,6 +354,7 @@
     },
     {
       "aiid": "aiid:00000000000039",
+      "did": "did:web:aiagentid.org:agent:00000000000039",
       "name": "PI",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -320,6 +363,7 @@
     },
     {
       "aiid": "aiid:00000000000040",
+      "did": "did:web:aiagentid.org:agent:00000000000040",
       "name": "PI",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -328,6 +372,7 @@
     },
     {
       "aiid": "aiid:00000000000041",
+      "did": "did:web:aiagentid.org:agent:00000000000041",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -336,6 +381,7 @@
     },
     {
       "aiid": "aiid:00000000000042",
+      "did": "did:web:aiagentid.org:agent:00000000000042",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -344,6 +390,7 @@
     },
     {
       "aiid": "aiid:00000000000043",
+      "did": "did:web:aiagentid.org:agent:00000000000043",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -352,6 +399,7 @@
     },
     {
       "aiid": "aiid:00000000000044",
+      "did": "did:web:aiagentid.org:agent:00000000000044",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -360,6 +408,7 @@
     },
     {
       "aiid": "aiid:00000000000045",
+      "did": "did:web:aiagentid.org:agent:00000000000045",
       "name": "Tomek-test",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -368,6 +417,7 @@
     },
     {
       "aiid": "aiid:00000000000046",
+      "did": "did:web:aiagentid.org:agent:00000000000046",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -376,6 +426,7 @@
     },
     {
       "aiid": "aiid:00000000000047",
+      "did": "did:web:aiagentid.org:agent:00000000000047",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -384,6 +435,7 @@
     },
     {
       "aiid": "aiid:00000000000048",
+      "did": "did:web:aiagentid.org:agent:00000000000048",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -392,6 +444,7 @@
     },
     {
       "aiid": "aiid:00000000000049",
+      "did": "did:web:aiagentid.org:agent:00000000000049",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -400,6 +453,7 @@
     },
     {
       "aiid": "aiid:00000000000050",
+      "did": "did:web:aiagentid.org:agent:00000000000050",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -408,6 +462,7 @@
     },
     {
       "aiid": "aiid:00000000000051",
+      "did": "did:web:aiagentid.org:agent:00000000000051",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -416,6 +471,7 @@
     },
     {
       "aiid": "aiid:00000000000052",
+      "did": "did:web:aiagentid.org:agent:00000000000052",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -424,6 +480,7 @@
     },
     {
       "aiid": "aiid:00000000000053",
+      "did": "did:web:aiagentid.org:agent:00000000000053",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -432,6 +489,7 @@
     },
     {
       "aiid": "aiid:00000000000054",
+      "did": "did:web:aiagentid.org:agent:00000000000054",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -440,6 +498,7 @@
     },
     {
       "aiid": "aiid:00000000000055",
+      "did": "did:web:aiagentid.org:agent:00000000000055",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -448,6 +507,7 @@
     },
     {
       "aiid": "aiid:00000000000056",
+      "did": "did:web:aiagentid.org:agent:00000000000056",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -456,6 +516,7 @@
     },
     {
       "aiid": "aiid:00000000000057",
+      "did": "did:web:aiagentid.org:agent:00000000000057",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -464,6 +525,7 @@
     },
     {
       "aiid": "aiid:00000000000058",
+      "did": "did:web:aiagentid.org:agent:00000000000058",
       "name": "PI",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -472,6 +534,7 @@
     },
     {
       "aiid": "aiid:00000000000059",
+      "did": "did:web:aiagentid.org:agent:00000000000059",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -480,6 +543,7 @@
     },
     {
       "aiid": "aiid:00000000000060",
+      "did": "did:web:aiagentid.org:agent:00000000000060",
       "name": "PI",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -488,6 +552,7 @@
     },
     {
       "aiid": "aiid:00000000000061",
+      "did": "did:web:aiagentid.org:agent:00000000000061",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -496,6 +561,7 @@
     },
     {
       "aiid": "aiid:00000000000062",
+      "did": "did:web:aiagentid.org:agent:00000000000062",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -504,6 +570,7 @@
     },
     {
       "aiid": "aiid:00000000000063",
+      "did": "did:web:aiagentid.org:agent:00000000000063",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -512,6 +579,7 @@
     },
     {
       "aiid": "aiid:00000000000064",
+      "did": "did:web:aiagentid.org:agent:00000000000064",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -520,6 +588,7 @@
     },
     {
       "aiid": "aiid:00000000000065",
+      "did": "did:web:aiagentid.org:agent:00000000000065",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -528,6 +597,7 @@
     },
     {
       "aiid": "aiid:00000000000066",
+      "did": "did:web:aiagentid.org:agent:00000000000066",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -536,6 +606,7 @@
     },
     {
       "aiid": "aiid:00000000000067",
+      "did": "did:web:aiagentid.org:agent:00000000000067",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -544,6 +615,7 @@
     },
     {
       "aiid": "aiid:00000000000068",
+      "did": "did:web:aiagentid.org:agent:00000000000068",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -552,6 +624,7 @@
     },
     {
       "aiid": "aiid:00000000000069",
+      "did": "did:web:aiagentid.org:agent:00000000000069",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -560,6 +633,7 @@
     },
     {
       "aiid": "aiid:00000000000070",
+      "did": "did:web:aiagentid.org:agent:00000000000070",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -568,6 +642,7 @@
     },
     {
       "aiid": "aiid:00000000000071",
+      "did": "did:web:aiagentid.org:agent:00000000000071",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -576,6 +651,7 @@
     },
     {
       "aiid": "aiid:00000000000072",
+      "did": "did:web:aiagentid.org:agent:00000000000072",
       "name": "Tomek-test-2",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -584,6 +660,7 @@
     },
     {
       "aiid": "aiid:00000000000073",
+      "did": "did:web:aiagentid.org:agent:00000000000073",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -592,6 +669,7 @@
     },
     {
       "aiid": "aiid:00000000000074",
+      "did": "did:web:aiagentid.org:agent:00000000000074",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -600,6 +678,7 @@
     },
     {
       "aiid": "aiid:00000000000075",
+      "did": "did:web:aiagentid.org:agent:00000000000075",
       "name": "QA-UI",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -608,6 +687,7 @@
     },
     {
       "aiid": "aiid:00000000000076",
+      "did": "did:web:aiagentid.org:agent:00000000000076",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -616,6 +696,7 @@
     },
     {
       "aiid": "aiid:00000000000077",
+      "did": "did:web:aiagentid.org:agent:00000000000077",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -624,6 +705,7 @@
     },
     {
       "aiid": "aiid:00000000000078",
+      "did": "did:web:aiagentid.org:agent:00000000000078",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -632,6 +714,7 @@
     },
     {
       "aiid": "aiid:00000000000079",
+      "did": "did:web:aiagentid.org:agent:00000000000079",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -640,6 +723,7 @@
     },
     {
       "aiid": "aiid:00000000000080",
+      "did": "did:web:aiagentid.org:agent:00000000000080",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -648,6 +732,7 @@
     },
     {
       "aiid": "aiid:00000000000081",
+      "did": "did:web:aiagentid.org:agent:00000000000081",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -656,6 +741,7 @@
     },
     {
       "aiid": "aiid:00000000000082",
+      "did": "did:web:aiagentid.org:agent:00000000000082",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -664,6 +750,7 @@
     },
     {
       "aiid": "aiid:00000000000083",
+      "did": "did:web:aiagentid.org:agent:00000000000083",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -672,6 +759,7 @@
     },
     {
       "aiid": "aiid:00000000000084",
+      "did": "did:web:aiagentid.org:agent:00000000000084",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -680,6 +768,7 @@
     },
     {
       "aiid": "aiid:00000000000085",
+      "did": "did:web:aiagentid.org:agent:00000000000085",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -688,6 +777,7 @@
     },
     {
       "aiid": "aiid:00000000000086",
+      "did": "did:web:aiagentid.org:agent:00000000000086",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -696,6 +786,7 @@
     },
     {
       "aiid": "aiid:00000000000087",
+      "did": "did:web:aiagentid.org:agent:00000000000087",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -704,6 +795,7 @@
     },
     {
       "aiid": "aiid:00000000000088",
+      "did": "did:web:aiagentid.org:agent:00000000000088",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -712,6 +804,7 @@
     },
     {
       "aiid": "aiid:00000000000089",
+      "did": "did:web:aiagentid.org:agent:00000000000089",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -720,6 +813,7 @@
     },
     {
       "aiid": "aiid:00000000000090",
+      "did": "did:web:aiagentid.org:agent:00000000000090",
       "name": "Assistant",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -728,6 +822,7 @@
     },
     {
       "aiid": "aiid:00000000000091",
+      "did": "did:web:aiagentid.org:agent:00000000000091",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -736,6 +831,7 @@
     },
     {
       "aiid": "aiid:00000000000092",
+      "did": "did:web:aiagentid.org:agent:00000000000092",
       "name": "QA-UI-4",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -744,6 +840,7 @@
     },
     {
       "aiid": "aiid:00000000000093",
+      "did": "did:web:aiagentid.org:agent:00000000000093",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -752,6 +849,7 @@
     },
     {
       "aiid": "aiid:00000000000094",
+      "did": "did:web:aiagentid.org:agent:00000000000094",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -760,6 +858,7 @@
     },
     {
       "aiid": "aiid:00000000000095",
+      "did": "did:web:aiagentid.org:agent:00000000000095",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -768,6 +867,7 @@
     },
     {
       "aiid": "aiid:00000000000096",
+      "did": "did:web:aiagentid.org:agent:00000000000096",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -776,6 +876,7 @@
     },
     {
       "aiid": "aiid:00000000000097",
+      "did": "did:web:aiagentid.org:agent:00000000000097",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -784,6 +885,7 @@
     },
     {
       "aiid": "aiid:00000000000098",
+      "did": "did:web:aiagentid.org:agent:00000000000098",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -792,6 +894,7 @@
     },
     {
       "aiid": "aiid:00000000000099",
+      "did": "did:web:aiagentid.org:agent:00000000000099",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -800,6 +903,7 @@
     },
     {
       "aiid": "aiid:00000000000100",
+      "did": "did:web:aiagentid.org:agent:00000000000100",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -808,6 +912,7 @@
     },
     {
       "aiid": "aiid:00000000000101",
+      "did": "did:web:aiagentid.org:agent:00000000000101",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -816,6 +921,7 @@
     },
     {
       "aiid": "aiid:00000000000102",
+      "did": "did:web:aiagentid.org:agent:00000000000102",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -824,6 +930,7 @@
     },
     {
       "aiid": "aiid:00000000000103",
+      "did": "did:web:aiagentid.org:agent:00000000000103",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -832,6 +939,7 @@
     },
     {
       "aiid": "aiid:00000000000104",
+      "did": "did:web:aiagentid.org:agent:00000000000104",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -840,6 +948,7 @@
     },
     {
       "aiid": "aiid:00000000000105",
+      "did": "did:web:aiagentid.org:agent:00000000000105",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -848,6 +957,7 @@
     },
     {
       "aiid": "aiid:00000000000106",
+      "did": "did:web:aiagentid.org:agent:00000000000106",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -856,6 +966,7 @@
     },
     {
       "aiid": "aiid:00000000000107",
+      "did": "did:web:aiagentid.org:agent:00000000000107",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -864,6 +975,7 @@
     },
     {
       "aiid": "aiid:00000000000108",
+      "did": "did:web:aiagentid.org:agent:00000000000108",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -872,6 +984,7 @@
     },
     {
       "aiid": "aiid:00000000000109",
+      "did": "did:web:aiagentid.org:agent:00000000000109",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -880,6 +993,7 @@
     },
     {
       "aiid": "aiid:00000000000110",
+      "did": "did:web:aiagentid.org:agent:00000000000110",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -888,6 +1002,7 @@
     },
     {
       "aiid": "aiid:00000000000111",
+      "did": "did:web:aiagentid.org:agent:00000000000111",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -896,6 +1011,7 @@
     },
     {
       "aiid": "aiid:00000000000112",
+      "did": "did:web:aiagentid.org:agent:00000000000112",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -904,6 +1020,7 @@
     },
     {
       "aiid": "aiid:00000000000113",
+      "did": "did:web:aiagentid.org:agent:00000000000113",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -912,6 +1029,7 @@
     },
     {
       "aiid": "aiid:00000000000114",
+      "did": "did:web:aiagentid.org:agent:00000000000114",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -920,6 +1038,7 @@
     },
     {
       "aiid": "aiid:00000000000115",
+      "did": "did:web:aiagentid.org:agent:00000000000115",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -928,6 +1047,7 @@
     },
     {
       "aiid": "aiid:00000000000116",
+      "did": "did:web:aiagentid.org:agent:00000000000116",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -936,6 +1056,7 @@
     },
     {
       "aiid": "aiid:00000000000117",
+      "did": "did:web:aiagentid.org:agent:00000000000117",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -944,6 +1065,7 @@
     },
     {
       "aiid": "aiid:00000000000118",
+      "did": "did:web:aiagentid.org:agent:00000000000118",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -952,6 +1074,7 @@
     },
     {
       "aiid": "aiid:00000000000119",
+      "did": "did:web:aiagentid.org:agent:00000000000119",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -960,6 +1083,7 @@
     },
     {
       "aiid": "aiid:00000000000120",
+      "did": "did:web:aiagentid.org:agent:00000000000120",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -968,6 +1092,7 @@
     },
     {
       "aiid": "aiid:00000000000121",
+      "did": "did:web:aiagentid.org:agent:00000000000121",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -976,6 +1101,7 @@
     },
     {
       "aiid": "aiid:00000000000122",
+      "did": "did:web:aiagentid.org:agent:00000000000122",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -984,6 +1110,7 @@
     },
     {
       "aiid": "aiid:00000000000123",
+      "did": "did:web:aiagentid.org:agent:00000000000123",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -992,6 +1119,7 @@
     },
     {
       "aiid": "aiid:00000000000124",
+      "did": "did:web:aiagentid.org:agent:00000000000124",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -1000,6 +1128,7 @@
     },
     {
       "aiid": "aiid:00000000000125",
+      "did": "did:web:aiagentid.org:agent:00000000000125",
       "name": "PI",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -1008,6 +1137,7 @@
     },
     {
       "aiid": "aiid:00000000000126",
+      "did": "did:web:aiagentid.org:agent:00000000000126",
       "name": "PI",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -1016,6 +1146,7 @@
     },
     {
       "aiid": "aiid:00000000000127",
+      "did": "did:web:aiagentid.org:agent:00000000000127",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -1024,6 +1155,7 @@
     },
     {
       "aiid": "aiid:00000000000128",
+      "did": "did:web:aiagentid.org:agent:00000000000128",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -1032,6 +1164,7 @@
     },
     {
       "aiid": "aiid:00000000000129",
+      "did": "did:web:aiagentid.org:agent:00000000000129",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -1040,6 +1173,7 @@
     },
     {
       "aiid": "aiid:00000000000130",
+      "did": "did:web:aiagentid.org:agent:00000000000130",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -1048,6 +1182,7 @@
     },
     {
       "aiid": "aiid:00000000000131",
+      "did": "did:web:aiagentid.org:agent:00000000000131",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -1056,6 +1191,7 @@
     },
     {
       "aiid": "aiid:00000000000132",
+      "did": "did:web:aiagentid.org:agent:00000000000132",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -1064,6 +1200,7 @@
     },
     {
       "aiid": "aiid:00000000000133",
+      "did": "did:web:aiagentid.org:agent:00000000000133",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -1072,6 +1209,7 @@
     },
     {
       "aiid": "aiid:00000000000134",
+      "did": "did:web:aiagentid.org:agent:00000000000134",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -1080,6 +1218,7 @@
     },
     {
       "aiid": "aiid:00000000000135",
+      "did": "did:web:aiagentid.org:agent:00000000000135",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -1088,6 +1227,7 @@
     },
     {
       "aiid": "aiid:00000000000136",
+      "did": "did:web:aiagentid.org:agent:00000000000136",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",
@@ -1096,6 +1236,7 @@
     },
     {
       "aiid": "aiid:00000000000137",
+      "did": "did:web:aiagentid.org:agent:00000000000137",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
       "status": "active",

@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aiagentid.org/schema/registry-index-1.json",
+  "title": "Agent ID registry index",
+  "description": "/registry/registry.json",
+  "type": "object",
+  "required": [
+    "registry",
+    "count",
+    "entries",
+    "head",
+    "keys",
+    "records"
+  ],
+  "properties": {
+    "standard": {
+      "type": "string"
+    },
+    "spec": {
+      "type": "string"
+    },
+    "registry": {
+      "type": "string",
+      "format": "uri"
+    },
+    "did": {
+      "type": "string"
+    },
+    "count": {
+      "type": "integer"
+    },
+    "entries": {
+      "type": "integer"
+    },
+    "head": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "keys": {
+      "type": "string",
+      "format": "uri"
+    },
+    "log": {
+      "type": "string",
+      "format": "uri"
+    },
+    "anchors": {
+      "type": "string",
+      "format": "uri"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "aiid",
+          "name",
+          "kind",
+          "status",
+          "registered_at",
+          "url"
+        ],
+        "properties": {
+          "aiid": {
+            "type": "string",
+            "pattern": "^aiid:[0-9]{14}$"
+          },
+          "did": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "active",
+              "suspended",
+              "revoked"
+            ]
+          },
+          "registered_at": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    }
+  }
+}

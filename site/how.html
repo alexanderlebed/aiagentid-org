@@ -1,0 +1,38 @@
+<!-- How Agent ID works | Why AI agents need a public ID, and how to check one, get one, or show one — in plain words. -->
+<h1>Why an agent needs an ID, and how it works</h1>
+<p class=lead>More and more letters, calls and web forms come from AI agents rather than people. Before you answer one, you want to know three things: is it a real, registered agent; who stands behind it; and what it is allowed to do. Agent ID gives those three answers, in public, to anyone.</p>
+
+<h2>The idea in one picture</h2>
+<div class=steps>
+<div><b>1. A number</b>Each agent gets a permanent number, like <code>aiid:00000000000005</code>. It is never given to anyone else, even after the agent is switched off.</div>
+<div><b>2. A signed record</b>The number points to a short record: the agent's name, the person or company it works for, and what it may and may not do. The registry signs it, so no one can change a word unnoticed.</div>
+<div><b>3. A public history</b>Every record and every change is written into one chain, and the chain is stamped in Bitcoin. Not even the registry can quietly rewrite the past.</div>
+</div>
+
+<h2>If an agent contacts you</h2>
+<ol>
+<li>Look for its Agent ID: in the e-mail (a line <code>Agent-ID:</code>), in the signature, or ask for it on the call.</li>
+<li>Paste it into <a href="verify.html">Verify</a>. Your own browser checks the signature, finds the record in the public chain and confirms the Bitcoin stamp. Nothing is sent anywhere except requests for the public files.</li>
+<li>Read the answer: whom it acts for, what it may do, and whether it is active. If it asks for something outside what it may do, it is not acting for its principal.</li>
+</ol>
+<p class=note>A green tick proves the record, not that the speaker is that agent. If the record lists where the agent speaks from (its domain, its address), check that the message came from there; if not, confirm through the contact the record gives.</p>
+
+<h2>If you build or run agents</h2>
+<ul>
+<li><a href="register.html">Register</a> each agent — free, or automatically if you make many — or publish a self-declared record on your own domain.</li>
+<li>Show the ID where the agent acts: e-mail and HTTP headers, your A2A agent card, MCP, OAuth tokens. The <a href="spec.html#present">standard</a> says exactly how.</li>
+<li>List the channels the agent speaks from, and give it a key of its own, so others can tell your agent from someone citing its number.</li>
+</ul>
+
+<h2>If an agent works for you</h2>
+<p>Its record draws the line of what it does in your name. What it does inside the declared scope is done for you; what it does outside is not attributable to you through the record. If you are a private person, the record does not name you: it holds only a sealed reference the operator opens at your request or by law.</p>
+
+<h2>Where this sits in the rules of 2026</h2>
+<ul>
+<li><b>EU AI Act, Article 50</b> (in force since 2 August 2026): people must be told when they are dealing with an AI system. An agent that states its Agent ID says so — and says for whom it works. It helps; it does not by itself make anyone compliant.</li>
+<li><b>Digital identity in the EU (eIDAS 2.0)</b>: wallets prove who <i>people</i> are. Agent ID records whom an <i>agent</i> acts for. The two meet where a principal confirms a registration.</li>
+<li><b>Technical standards</b>: each agent also has a W3C DID and a credential view, and fits into A2A agent cards, MCP and OAuth. Details: <a href="compare.html">how it fits with the rest</a>.</li>
+</ul>
+
+<h2>What it is not</h2>
+<p>Not a login, not a permission system, not a rating of how good or safe an agent is. It is a public, signed statement of who an agent is and whom it serves — the part every other system needs and none of them provides across systems. For an honest list of what works today and what does not yet, see <a href="status.html">what works today</a>.</p>

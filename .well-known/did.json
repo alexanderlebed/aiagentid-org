@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/did/v1",
+    "https://w3id.org/security/multikey/v1"
+  ],
+  "id": "did:web:aiagentid.org",
+  "alsoKnownAs": [
+    "https://aiagentid.org"
+  ],
+  "verificationMethod": [
+    {
+      "id": "did:web:aiagentid.org#2026-1",
+      "type": "Multikey",
+      "controller": "did:web:aiagentid.org",
+      "publicKeyMultibase": "z6MkrAFs2JW9uYvHSgAKnhcQUAiZ1BX7VRi3cC9VWREJkyso"
+    }
+  ],
+  "assertionMethod": [
+    "did:web:aiagentid.org#2026-1"
+  ],
+  "service": [
+    {
+      "id": "did:web:aiagentid.org#registry",
+      "type": "AgentIdRegistry",
+      "serviceEndpoint": "https://aiagentid.org/registry/registry.json"
+    },
+    {
+      "id": "did:web:aiagentid.org#log",
+      "type": "AgentIdLog",
+      "serviceEndpoint": "https://aiagentid.org/registry/log.jsonl"
+    },
+    {
+      "id": "did:web:aiagentid.org#keys",
+      "type": "AgentIdKeySet",
+      "serviceEndpoint": "https://aiagentid.org/.well-known/aiid-registry.json"
+    }
+  ]
+}

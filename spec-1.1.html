@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent ID Standard 1.1</title>
+<meta name="description" content="The Agent ID Standard: identifier, record, signature, append-only log, status, attribution; DID and credential forms; how an agent shows its ID in e-mail, HTTP, A2A, MCP and OAuth.">
+<meta property="og:title" content="Agent ID Standard 1.1">
+<meta property="og:description" content="The Agent ID Standard: identifier, record, signature, append-only log, status, attribution; DID and credential forms; how an agent shows its ID in e-mail, HTTP, A2A, MCP and OAuth.">
+<meta property="og:site_name" content="Agent ID · aiagentid.org">
+<meta name="theme-color" content="#1f4fd1">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/aiid.css?v=f268b400">
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="22" height="22">Agent ID</a>
+<nav><a href="registry/index.html">Registry</a><a href="verify.html">Verify</a><a href="how.html">How it works</a><a href="spec.html">Standard</a><a href="register.html">Register</a><a href="about.html">About</a></nav></header>
+<main>
+<h1>Agent ID Standard 1.1</h1>
+<p class=dim>Current · 9 December 2026 · this version: <a href="spec-1.1.html">spec-1.1.html</a> · previous: <a href="spec-1.0.html">1.0</a> (31 October 2026), drafts 0.1–0.3 (<a href="about.html#archive">archive</a>) · machine-readable: <a href="schema/">JSON Schemas</a> · why each choice: <a href="compare.html">alignment with other standards</a>. The key words MUST, SHOULD and MAY are to be read as in RFC 2119.</p>
+<p class=note>1.1 adds to 1.0 and changes nothing in it. Every 1.0 record stays valid, its signature unchanged; a 1.0 verifier still verifies 1.1 records. New here: §2 the DID form, §3 the fields <code>channels</code> and <code>keys</code>, §4 the key in JWK and Multikey form, §10 A2A, MCP and OAuth, §11 binding the speaker to the record, §12 the DID document and the credential view, §13 considerations.</p>
+
+<h2>1. Purpose</h2>
+<p>An Agent ID says three things about an artificial agent: that it exists as a persistent entity, whom it acts for, and within what scope. It does not authenticate sessions, grant access or govern behaviour; those stay with the systems the agent works in.</p>
+
+<h2 id=identifier>2. Identifier</h2>
+<p><code>aiid:</code> followed by 14 decimal digits, e.g. <code>aiid:00000000000005</code>. The registry assigns numbers in sequence. A number MUST NOT be reused or reassigned, also after revocation.</p>
+<p>The same identifier as a W3C Decentralized Identifier: <code>did:web:aiagentid.org:agent:00000000000005</code>, resolved by the did:web method to <code>https://aiagentid.org/agent/00000000000005/did.json</code>. The registry itself is <code>did:web:aiagentid.org</code>. Either form names the same agent; the <code>aiid:</code> form is the one records carry.</p>
+
+<h2 id=record>3. Record</h2>
+<div class=scroll><table class=rec>
+<tr><th>standard</th><td><code>"aiid/1.1"</code> if the record uses a field this version adds, otherwise <code>"aiid/1.0"</code></td></tr>
+<tr><th>aiid</th><td>the identifier</td></tr>
+<tr><th>name, kind</th><td>what the agent is called and what sort of agent it is</td></tr>
+<tr><th>status</th><td><code>active</code>, <code>suspended</code> or <code>revoked</code>; with <code>status_reason</code> when not active</td></tr>
+<tr><th>principal</th><td>whom it acts for: <code>{type: human|organization, name, url?}</code>, or <code>{type, disclosed: false, commitment}</code> when the principal is private</td></tr>
+<tr><th>operator</th><td>who runs it, if not the principal; may be null</td></tr>
+<tr><th>scope</th><td><code>summary</code> (one sentence), <code>may</code>, <code>may_not</code>, <code>conditions</code> — lists of plain statements</td></tr>
+<tr><th>registered_at, updated_at</th><td>UTC, ISO 8601</td></tr>
+<tr><th>version</th><td>1, then +1 with every change</td></tr>
+<tr><th>seq, prev</th><td>position in the registry log and the hash of the entry before it (§5)</td></tr>
+<tr><th>contact, anchors, legacy</th><td>optional: where to write; external proofs of existence (e.g. a blockchain transaction); an earlier record of the same agent</td></tr>
+<tr><th>channels <span class=new>1.1</span></th><td>optional: where the agent speaks from — a list of <code>{type, value}</code>, type one of <code>domain</code>, <code>email</code>, <code>phone</code>, <code>url</code>, <code>a2a</code> (an agent card URL), <code>mcp</code> (an MCP server URL) (§11)</td></tr>
+<tr><th>keys <span class=new>1.1</span></th><td>optional: the agent's own public keys, <code>[{id, alg: "Ed25519", public}]</code> as in a key set (§4), for the agent to sign with itself (§11)</td></tr>
+<tr><th>proof</th><td><code>{alg: "Ed25519", key, value}</code> (§4)</td></tr>
+</table></div>
+<p>A verifier MUST ignore fields it does not know; they are still covered by the signature. Field names are fixed by this standard; new ones come only with a new version.</p>
+
+<h2 id=signature>4. Signature</h2>
+<p>The signed bytes are the record without <code>proof</code>, serialized by the JSON Canonicalization Scheme (RFC 8785). <code>value</code> is the Ed25519 signature (RFC 8032), base64url without padding. <code>key</code> is a URL of a key set and a fragment naming a key in it. A key set is JSON: <code>{"keys": [{"id", "alg": "Ed25519", "public"}]}</code>, the public key as 32 raw bytes in base64url. The registry key set is <a href=".well-known/aiid-registry.json"><code>/.well-known/aiid-registry.json</code></a>. Keys are added, never removed: a retired key still verifies what it signed.</p>
+<p>1.1: a key entry MAY also carry the key as a JSON Web Key, <code>"jwk": {"kty": "OKP", "crv": "Ed25519", "x": …}</code> (RFC 8037), with <code>x</code> equal to <code>public</code>. The registry's keys are also published as Multikey verification methods of <code>did:web:aiagentid.org</code> (<a href=".well-known/did.json">did.json</a>), with the same fragment: <code>did:web:aiagentid.org#2026-1</code> is <code>…/aiid-registry.json#2026-1</code>. The name <code>"Ed25519"</code> is the fully-specified JOSE algorithm of RFC 9864.</p>
+
+<h2 id=log>5. Log</h2>
+<p>Every issued record and every later version is appended to <a href="registry/log.jsonl"><code>registry/log.jsonl</code></a>, one signed entry per line. <code>seq</code> counts from 1; <code>prev</code> is <code>"sha256:"</code> plus the hex SHA-256 of the canonical form of the previous entry, proof included (null for the first). A verifier replays the log: every signature MUST hold and every <code>prev</code> MUST match. The file <code>registry/v1/&lt;number&gt;.json</code> is the latest version of each record.</p>
+<p>The registry SHOULD anchor the head of the log in a public blockchain, so that its past cannot be rewritten even by the registry. aiagentid.org stamps each new head in Bitcoin through OpenTimestamps: the file <code>registry/anchors/&lt;entries&gt;.txt</code> holds the head, <code>.ots</code> beside it the proof, <code>registry/anchors.json</code> lists them. One anchor covers every entry up to it.</p>
+<p>1.1: anyone who keeps a head they once saw can later check that the log still leads to it; a log that does not has been rewritten. The registry's index <code>registry/registry.json</code> states the current head and the number of entries.</p>
+
+<h2 id=status>6. Status</h2>
+<p>A change of status is a new version with <code>status_reason</code>. A suspended agent may become active again; a revoked one MUST NOT. While an agent is not active, nothing it does is within its declared scope, and its own keys (§3) prove nothing.</p>
+
+<h2 id=attribution>7. Attribution</h2>
+<p>An action of the agent is declared to be taken on behalf of its principal only if, at that time, the agent was active and the action fell within its scope — permitted by <code>may</code>, not excluded by <code>may_not</code>, and meeting the <code>conditions</code>. An action outside the declared scope is not attributable to the principal through this record. The record is a public declaration; what follows from it in law is for the law where the action happens.</p>
+
+<h2 id=private>8. Private principals</h2>
+<p>When the principal is a private person, the record SHOULD NOT name them. <code>commitment</code> is a keyed hash (e.g. HMAC-SHA256) of a stable identifier of the principal, held by the operator, who MUST confirm or disclose the principal only at the principal's request or by law.</p>
+
+<h2 id=self>9. Self-declared records</h2>
+<p>A record signed with a key published on the declarer's own domain is valid in the same way: it proves that the domain's owner declares it. It MAY carry an <code>aiid</code> only if the registry has assigned one to it. 1.1 fixes the places: the record at <code>https://&lt;domain&gt;/.well-known/aiid.json</code>, the key set at <code>https://&lt;domain&gt;/.well-known/aiid-keys.json</code>.</p>
+
+<h2 id=present>10. Presenting an Agent ID</h2>
+<p>An agent SHOULD state its Agent ID where it acts. A verifier fetches <code>https://aiagentid.org/registry/v1/&lt;number&gt;.json</code> and checks it (§4–§6).</p>
+<ul>
+<li><b>E-mail and HTTP:</b> a header <code>Agent-ID: aiid:00000000000005</code>.</li>
+<li><b>A2A agent card</b> (<code>/.well-known/agent-card.json</code>): an entry in <code>capabilities.extensions</code> with <code>"uri": "https://aiagentid.org/ext/a2a/v1"</code> and <code>"params": {"aiid": "aiid:…"}</code> — see <a href="ext/a2a/v1.html">the extension</a>. (1.0 named a field <code>agent_id</code>; A2A has no such field, and cards that carry it are read the same way.)</li>
+<li><b>MCP</b>: in the <code>_meta</code> of the client's or server's initialization, the key <code>"org.aiagentid/aiid"</code> with the Agent ID as its value.</li>
+<li><b>OAuth and JWTs</b>: an access token issued to the agent on someone's behalf SHOULD name it in the <code>act</code> claim of RFC 8693 as <code>{"sub": "did:web:aiagentid.org:agent:…"}</code>.</li>
+<li><b>In words</b>, on a call or in a chat: “My Agent ID is …; you can check it at aiagentid.org.”</li>
+</ul>
+<p>Stating an Agent ID also tells the other side it is dealing with an artificial agent; where the law requires that disclosure (for example Article 50(1) of the EU AI Act), it helps meet it but does not replace what that law asks.</p>
+
+<h2 id=binding>11. Binding the speaker <span class=new>1.1</span></h2>
+<p>A valid record proves the record, not that whoever cites it is that agent. Two optional fields let a verifier make the link:</p>
+<ul>
+<li><b>channels</b>: the verifier checks that the message came from a listed channel — an e-mail whose DKIM signature is from a listed domain or address, an agent card served from a listed domain, a call from a listed number. A record lists only channels its operator controls.</li>
+<li><b>keys</b>: the agent signs with its own key, e.g. HTTP requests with HTTP Message Signatures (RFC 9421), <code>keyid</code> set to <code>did:web:aiagentid.org:agent:&lt;number&gt;#&lt;key id&gt;</code>; the verifier takes the key from the record or the DID document, and accepts it only while the agent is active.</li>
+</ul>
+<p>Without either, a verifier SHOULD treat a cited Agent ID as a claim, and confirm it through the operator's listed contact.</p>
+
+<h2 id=forms>12. Derived forms <span class=new>1.1</span></h2>
+<p>The registry also publishes each record in two standard shapes. The signed record (§3–§4) is authoritative; if a derived form differs from it, the record wins.</p>
+<ul>
+<li><b>DID document</b> at <code>/agent/&lt;number&gt;/did.json</code> (W3C DID 1.0, did:web): the Agent ID in <code>alsoKnownAs</code>, the registry as controller, the agent's own keys (§3) as Multikey verification methods while it is active, and services pointing to the record and the credential view.</li>
+<li><b>Credential view</b> at <code>/agent/&lt;number&gt;/credential.json</code>: the record in the shape of a W3C Verifiable Credential 2.0 — issuer the registry DID, subject the agent DID — with <code>relatedResource</code> pinning the signed record by its SHA-256 (<code>digestSRI</code>). It carries no proof of its own: to trust it, verify the record it pins.</li>
+</ul>
+
+<h2 id=considerations>13. Considerations <span class=new>1.1</span></h2>
+<ul>
+<li><b>Trust in the registry key.</b> Records are as good as the key that signs them. The key set is served over HTTPS from aiagentid.org and recorded in this public repository's history; the log and its Bitcoin anchors show any rewriting of the past.</li>
+<li><b>Privacy.</b> Records are public and permanent. Never put a private person's name, address or other personal data in a record; use a commitment (§8). The registry's log cannot erase, only supersede.</li>
+<li><b>What a ✓ does not say.</b> Not that the agent behaves well, is safe or lawful, or that the speaker is the agent (§11).</li>
+<li><b>Revocation.</b> A verifier SHOULD fetch the current record rather than rely on a copy; status lives only in the latest version.</li>
+</ul>
+
+</main>
+<footer><span>aiagentid.org · open standard and public registry · <a href="spec.html">Standard 1.1</a> · <a href="status.html">what works today</a> · <a href="changes.html">changelog</a></span><span><a href="https://github.com/alexanderlebed/aiagentid-org">source</a> · <a href="mailto:contact@aiagentid.org">contact@aiagentid.org</a></span></footer>
+</body>
+</html>
