@@ -1,5 +1,15 @@
 {
   "aiid": "aiid:00000000000006",
+  "channels": [
+    {
+      "type": "domain",
+      "value": "larzeq.com"
+    },
+    {
+      "type": "email",
+      "value": "my@larzeq.com"
+    }
+  ],
   "contact": "contact@larzeq.com",
   "kind": "personal companion agent",
   "name": "Morpheus",
@@ -8,7 +18,7 @@
     "type": "organization",
     "url": "https://larzeq.com"
   },
-  "prev": "sha256:3865d68c3ff20011b73220531d16f32a8203e71e567de7fd0d2cf017c8849413",
+  "prev": "sha256:3973b43f3b5dbef60de371d9459d46a85131eca547ebe8e17d5754633b3fee0a",
   "principal": {
     "commitment": "hmac-sha256:1950f7663289f5d4d9c9db36bf8c30119da81ae9fab14871ba8b525da4f77313",
     "disclosed": false,
@@ -17,7 +27,7 @@
   "proof": {
     "alg": "Ed25519",
     "key": "https://aiagentid.org/.well-known/aiid-registry.json#2026-1",
-    "value": "djDvbguqICRsWLI1dgZUrcXNusP67sClg0Gm0MaQyvXLs8IOcmEOjPRfLk5I5L6geUJT_mTqo3v8jwy1GVDBCw"
+    "value": "oBfRizObOFBOgNVWxY_GJEXZ3fzD64ogb15wH6_o8JSNKe2qx6FmtygP6EI7Ai2rkOEx3KVPhks9_zh3O2W3Ag"
   },
   "registered_at": "2026-10-31T13:52:19Z",
   "scope": {
@@ -35,9 +45,9 @@
     ],
     "summary": "A personal companion agent of one person: a friend and mentor who also helps with her work."
   },
-  "seq": 6,
-  "standard": "aiid/1.0",
+  "seq": 232,
+  "standard": "aiid/1.1",
   "status": "active",
-  "updated_at": "2026-10-31T13:52:19Z",
-  "version": 1
+  "updated_at": "2026-12-10T13:42:59Z",
+  "version": 2
 }
