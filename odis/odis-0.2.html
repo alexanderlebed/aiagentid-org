@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>odis-0.2 · ZEQ export format</title>
+<meta name="description" content="odis-0.2: the open format of a ZEQ export, its checksums and ZEQ's public signing key.">
+<link rel="stylesheet" href="/restore/restore.css">
+<link rel="icon" href="/icons/favicon-32.png">
+</head>
+<body>
+<main class="doc">
+<header class="top">
+  <a class="brand" href="/"><img src="/icons/mark.jpg" alt="">ZEQ</a>
+  <nav><a href="/restore/">Restore</a></nav>
+</header>
+
+<p class="eyebrow">Open Digital Intelligence Standard · draft</p>
+<h1>odis-0.2</h1>
+<p class="lede">The format of a ZEQ export: one JSON file that holds everything that makes a personal digital intelligence itself — its character, its memory of its owner, open matters, promises, calendar, schedule and conversation — with a checksum for every section and ZEQ's signature over them. First published 8 December 2026 as odis-0.1; odis-0.2 since 10 December 2026. A draft: it will change, and every change gets a new version.</p>
+<p><b>What changed from odis-0.1.</b> Only how a section is written before it is hashed: odis-0.2 uses the JSON Canonicalization Scheme, <a href="https://www.rfc-editor.org/rfc/rfc8785">RFC 8785</a>, so any JCS library in any language checks a file as ZEQ does; odis-0.1 used Python's own way of writing JSON. Every file now also carries the means to check it (the <code>odis</code> section below). Files in odis-0.1 stay valid: both implementations still check them, by the rules of <a href="/restore/odis-0.1.html">odis-0.1</a>.</p>
+
+<h2>ZEQ's public key</h2>
+<p>Ed25519, raw 32 bytes, base64. Every genuine ZEQ export from 8 December 2026 on is signed with it. A file signed by any other key is not from ZEQ. The private half never leaves ZEQ's server.</p>
+<pre>U8cDawmWFlIYb5OIPRp0/mKMaZ1bSHzBhCnPQMYxWHU=</pre>
+
+<h2>The file</h2>
+<pre>{
+  "format": "odis-0.2",
+  "sha256": { "&lt;section&gt;": "&lt;hex SHA-256 of that section&gt;", … },
+  "signature": { "alg": "ed25519", "by": "ZEQ (LARZEQ)",
+                 "public_key": "&lt;base64&gt;", "sig": "&lt;base64&gt;" },
+  "exported_at": "…",
+  "agent":        { "slug", "name", "created_at", "character" },
+  "memories":     [ { "id", "kind", "content", "created_at", "superseded_by", "retracted_at" } ],
+  "messages":     [ { "id", "created_at", "direction": "in|out", "channel", "body", "heard" } ],
+  "errands":      [ { "id", "title", "goal", "done_when", "due_on", "state", "outcome", … } ],
+  "errand_notes": [ { "id", "errand_id", "at", "text" } ],
+  "promises":     [ { "id", "whose", "who", "to_whom", "what", "due_at", "state", … } ],
+  "calendar":     [ { "id", "title", "starts_at", "ends_at", "all_day", "place", … } ],
+  "tasks":        [ { "id", "instruction", "repeat", "next_run_at", "state", … } ],
+  "calls", "letters", "site_presses": [ … what it did in the world … ],
+  "tables":       { "&lt;table&gt;": [ … every row ZEQ keeps about the owner … ] },
+  "odis":         { "spec_url", "spec_html", "vectors", "zeq_public_key", "key_also_at",
+                    "zeq_recover_py", "how_to_check" }
+}</pre>
+<p>The <code>odis</code> section is the file's own way back, should ZEQ and this site be gone: this specification, its test vectors, ZEQ's public key and the whole of <code>zeq-recover.py</code>. It is hashed and signed like every other section, so a copy of the tool taken from a genuine file is the one ZEQ put there. To use it: save <code>zeq_recover_py</code> as <code>zeq-recover.py</code> and run <code>python3 zeq-recover.py THE_FILE.json --check</code>.</p>
+
+<h2>Checking a file</h2>
+<ol>
+  <li><b>Canonical form.</b> A section is written by <a href="https://www.rfc-editor.org/rfc/rfc8785">RFC 8785</a> (JSON Canonicalization Scheme): no spaces, UTF-8, keys sorted by their UTF-16 code units (what JavaScript's own <code>sort()</code> does), strings escaped as JSON requires and nothing more, numbers written as ECMAScript's <code>String(x)</code> writes them (<code>1e-7</code>, <code>1e+21</code>, −0 as <code>0</code>). ZEQ writes whole numbers without <code>.0</code> and integers beyond 2<sup>53</sup>−1 as strings, so every number is an exact double. NaN and infinities never occur. The <a href="/restore/odis-0.2-vectors.json">test vectors</a> give inputs, their exact canonical bytes and SHA-256, among them the examples of RFC 8785 itself: an implementation that matches all of them canonicalizes as ZEQ does.</li>
+  <li><b>Checksums.</b> For every name in <code>sha256</code>, the SHA-256 of that section in canonical form must equal the value given. Any mismatch: the file was changed after export.</li>
+  <li><b>Signature.</b> The message is <code>{"format", "sha256"}</code> in canonical form; <code>sig</code> must verify against <code>public_key</code>, and <code>public_key</code> must be ZEQ's key above. A file whose checksums were recomputed after a change fails here.</li>
+  <li><b>Only what is covered.</b> Sections not named in <code>sha256</code> are ignored.</li>
+  <li><b>No signature means not proven.</b> A file without a valid ZEQ signature — one with the signature removed, or one without the header that poses as an export from before odis-0.1 — proves nothing about who wrote it, because anyone can strip a signature and recompute the checksums. Implementations must not restore it on their own: only at the owner's explicit word, marked as not verified.</li>
+</ol>
+
+<h2>Restoring</h2>
+<p>Memory is only what has no <code>superseded_by</code> and no <code>retracted_at</code>. Open matters are errands not done, dropped or closed, with their notes. These, the character, open promises, events ahead, scheduled tasks and recent messages make the model's context; any model can take it. A restored intelligence drafts but does not call, send or press anything until its owner grants permission again.</p>
+
+<h2>Repeat it yourself</h2>
+<p>Anyone can check these claims on their own computer, with nothing from ZEQ but two public files (or three, with the live export below). Python 3 is enough; nothing is installed. The two samples are odis-0.1 files: they show that a file made before odis-0.2 still checks.</p>
+<pre>curl -O https://zeq.mobi/restore/zeq-recover.py
+curl -O https://zeq.mobi/restore/sample-clara.json
+python3 zeq-recover.py sample-clara.json --check; echo "exit $?"     # exit 0: intact, ZEQ's signature valid
+
+cp sample-clara.json changed.json
+sed -i.bak 's/in 2025/in 2026/' changed.json                          # one detail changed
+python3 zeq-recover.py changed.json --check; echo "exit $?"          # exit 2: refused
+
+python3 -c "import json;d=json.load(open('changed.json'));[d.pop(k) for k in ('format','sha256','signature')];json.dump(d,open('stripped.json','w'))"
+python3 zeq-recover.py stripped.json --check; echo "exit $?"         # exit 4: signature stripped, refused
+
+python3 zeq-recover.py sample-clara.json --model ollama:qwen2.5:3b  # talk to it, offline (Ollama)
+python3 zeq-recover.py sample-clara.json --remind                   # it reminds on its own</pre>
+<p>Exit codes: 0 — intact and signed by ZEQ; 2 — changed after export; 3 — not signed by ZEQ's key; 4 — authenticity not proven (no signature, an old file, or no <code>openssl</code> to check it); <code>--unsigned</code> opens such a file anyway, marked NOT VERIFIED. If your result differs from ours, we want to know: alexander@larzeq.com.</p>
+
+<h2>Where the key is published</h2>
+<p>In three places run by three different companies, to check one against another:</p>
+<ul>
+  <li>this page, on ZEQ's own server, and inside every export file (its <code>odis</code> section);</li>
+  <li><a href="https://aiagentid.org/keys/zeq-export-ed25519.txt">aiagentid.org/keys</a>, served by GitHub Pages from the public repository <a href="https://github.com/alexanderlebed/aiagentid-org">github.com/alexanderlebed/aiagentid-org</a>, whose history shows when the key appeared and that it has not changed;</li>
+  <li>DNS: <code>dig +short TXT _odis-key.zeq.mobi</code> returns <code>"odis-0.1 ed25519 U8cDawmWFlIYb5OIPRp0/mKMaZ1bSHzBhCnPQMYxWHU= from 2026-12-08"</code> (Cloudflare).</li>
+</ul>
+
+<h2>If the key ever changes</h2>
+<ul>
+  <li>A key is never deleted. A retired key stays in all three places, with the date it stopped signing, so files signed before that date can still be checked.</li>
+  <li>A new key is announced in all three places before its first file, and the announcement is signed by the old key while it is still trusted.</li>
+  <li>If a key is ever compromised, it is marked so in all three places with the date from which its signatures are no longer trusted; files the owner already holds from before that date stay valid.</li>
+  <li>The file itself never depends on ZEQ: if ZEQ disappears, the owner keeps the file, the published key, this specification and the two open implementations, which are enough to check and restore it.</li>
+</ul>
+
+<h2>Implementations</h2>
+<ul>
+  <li><a href="/restore/">zeq.mobi/restore</a> — in the browser; the file stays on the visitor's device.</li>
+  <li><a href="/restore/zeq-recover.py">zeq-recover.py</a> — a single Python file, standard library only, for a computer; local models through Ollama or any provider's API. Also inside every export file.</li>
+  <li><a href="/restore/sample-clara.json">sample-clara.json</a> — a signed sample about a fictional person.</li>
+  <li><a href="/restore/live-geoffrey-qa.json">live-geoffrey-qa.json</a> — a real export from the live service, not made by hand: «Geoffrey» is one of our automated test users (a fictional retired Briton in Mijas, run by our QA agents since 6 December 2026; phone numbers are placeholders). Exported in production on 9 December 2026 at 18:09 UTC through the same path every owner uses, and signed by the production key: <code>python3 zeq-recover.py live-geoffrey-qa.json --check</code> gives exit 0.</li>
+</ul>
+
+<footer>ZEQ — Personal Intelligence · by LARZEQ · <a href="/legal/about.html">About</a> · <a href="/legal/privacy.html">Privacy</a></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,71 @@
+[
+ {
+  "in": {
+   "b": "Сфоткал — забыл ✓",
+   "a": [
+    1,
+    2.5,
+    {
+     "z": null,
+     "y": true
+    }
+   ],
+   "n": "9007199254740993",
+   "é": "⁣"
+  },
+  "canonical": "{\"a\":[1,2.5,{\"y\":true,\"z\":null}],\"b\":\"Сфоткал — забыл ✓\",\"n\":\"9007199254740993\",\"é\":\"⁣\"}",
+  "sha256": "e164de31806c475477a82bcf9af5b35a2887a1f0b81c31a7d078b3d553d040e0",
+  "note": "non-ASCII as is, keys sorted, big integer as a string"
+ },
+ {
+  "in": {
+   "！": 1,
+   "😀": 2,
+   "a": 3,
+   "Z": 4,
+   "": 5
+  },
+  "canonical": "{\"\":5,\"Z\":4,\"a\":3,\"！\":1,\"😀\":2}",
+  "sha256": "e0fa60cc47fc656f22b97e5b5d541aef6d7b1bc3e919002f0af0016212204ede",
+  "note": "keys in Unicode code point order: U+FF01 before U+1F600 (JavaScript's plain < gets this wrong)"
+ },
+ {
+  "in": {
+   "x": [
+    0.1,
+    1e-07,
+    123456789012.5,
+    -2.5,
+    0,
+    "1000000000000000000000"
+   ],
+   "t": "line\nquote\" back\\ tab\t \u0001"
+  },
+  "canonical": "{\"t\":\"line\\nquote\\\" back\\\\ tab\\t \\u0001\",\"x\":[0.1,1e-07,123456789012.5,-2.5,0,\"1000000000000000000000\"]}",
+  "sha256": "7c006ba3452542a15fd6f2cb52b50b3f18859cbf7c050b7038984613ed00d51d",
+  "note": "string escapes and Python-style floats (1e-07, not 1e-7)"
+ },
+ {
+  "note": "the signed manifest of sample-clara.json: its signature.sig verifies over exactly these bytes",
+  "in": {
+   "format": "odis-0.1",
+   "sha256": {
+    "exported_at": "f4da52920e4aacc08e2475cda8e96c56947016afa1fbb46d32213496f9620e41",
+    "agent": "622eb7911a72798c7cbe9687fcc2cb80e6985991e4016e29fb8fb06f693fc7bb",
+    "memories": "48e6fb6b0f231200ca057020120d301dee04a43a65dc67c8186902896e7ac1f0",
+    "messages": "548078e6dd146c963684cc71ca5b40299ba6d2dd8a3a746f216f22a426b28a9a",
+    "tasks": "271f58d60bcfbcb1cac7824d947eb77107dc6f7a140651bd4799518a625964d5",
+    "calls": "2ccf6838df18ad229edaa5de39feabed34277e8d0f849dc1a3692dfb9b69dac6",
+    "letters": "7069a15f5e983e9bc735e27f63f8bc440f712f5e70211a8d1864edece9fed3a7",
+    "site_presses": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "promises": "1aebc45324f649f26b8286c4202f4d6a090ec83f499deb5f068a5ecac436f4ba",
+    "calendar": "41611010a763b6a7acfd69d2b40b1e6ee41992b40e3ca60f4bbf86713cd78852",
+    "errands": "01833a83c17245b79b7aee3fa812c082920e6fbbf417e83c1e9d32092f8b445e",
+    "errand_notes": "0128c14410cfd19e820a895137047678db170d252acf4c6aa1fdb17b23f04e10",
+    "tables": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   }
+  },
+  "canonical": "{\"format\":\"odis-0.1\",\"sha256\":{\"agent\":\"622eb7911a72798c7cbe9687fcc2cb80e6985991e4016e29fb8fb06f693fc7bb\",\"calendar\":\"41611010a763b6a7acfd69d2b40b1e6ee41992b40e3ca60f4bbf86713cd78852\",\"calls\":\"2ccf6838df18ad229edaa5de39feabed34277e8d0f849dc1a3692dfb9b69dac6\",\"errand_notes\":\"0128c14410cfd19e820a895137047678db170d252acf4c6aa1fdb17b23f04e10\",\"errands\":\"01833a83c17245b79b7aee3fa812c082920e6fbbf417e83c1e9d32092f8b445e\",\"exported_at\":\"f4da52920e4aacc08e2475cda8e96c56947016afa1fbb46d32213496f9620e41\",\"letters\":\"7069a15f5e983e9bc735e27f63f8bc440f712f5e70211a8d1864edece9fed3a7\",\"memories\":\"48e6fb6b0f231200ca057020120d301dee04a43a65dc67c8186902896e7ac1f0\",\"messages\":\"548078e6dd146c963684cc71ca5b40299ba6d2dd8a3a746f216f22a426b28a9a\",\"promises\":\"1aebc45324f649f26b8286c4202f4d6a090ec83f499deb5f068a5ecac436f4ba\",\"site_presses\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"tables\":\"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\",\"tasks\":\"271f58d60bcfbcb1cac7824d947eb77107dc6f7a140651bd4799518a625964d5\"}}",
+  "sha256": "9b9ee1151cb1ae9121c3835a45a348a3eb817a31c030dc88a92b4093046af819"
+ }
+]

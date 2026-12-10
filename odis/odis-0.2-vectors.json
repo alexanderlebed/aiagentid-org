@@ -1,0 +1,107 @@
+[
+ {
+  "in": {
+   "numbers": [
+    333333333.3333333,
+    1e+30,
+    4.5,
+    0.002,
+    1e-27
+   ],
+   "string": "€$\u000f\nA'B\"\\\\\"/",
+   "literals": [
+    null,
+    true,
+    false
+   ]
+  },
+  "canonical": "{\"literals\":[null,true,false],\"numbers\":[333333333.3333333,1e+30,4.5,0.002,1e-27],\"string\":\"€$\\u000f\\nA'B\\\"\\\\\\\\\\\"/\"}",
+  "sha256": "2d5e01a318d0f0879ab568c4be289c8b1f64ef8921a53c6277d5e069978baacb",
+  "note": "RFC 8785 section 3.2.4: its own example"
+ },
+ {
+  "in": {
+   "€": "Euro Sign",
+   "\r": "Carriage Return",
+   "דּ": "Hebrew Letter Dalet With Dagesh",
+   "1": "One",
+   "😀": "Emoji: Grinning Face",
+   "": "Control",
+   "ö": "Latin Small Letter O With Diaeresis"
+  },
+  "canonical": "{\"\\r\":\"Carriage Return\",\"1\":\"One\",\"\":\"Control\",\"ö\":\"Latin Small Letter O With Diaeresis\",\"€\":\"Euro Sign\",\"😀\":\"Emoji: Grinning Face\",\"דּ\":\"Hebrew Letter Dalet With Dagesh\"}",
+  "sha256": "5e321556d22018a9656991a9e94f77ec175fa193e52a2429d312f8419ec8b08c",
+  "note": "RFC 8785 section 3.2.3: keys by UTF-16 code unit — the emoji (D83D DE00) before U+FB33"
+ },
+ {
+  "in": {
+   "！": 1,
+   "😀": 2,
+   "a": 3,
+   "Z": 4,
+   "": 5
+  },
+  "canonical": "{\"\":5,\"Z\":4,\"a\":3,\"😀\":2,\"！\":1}",
+  "sha256": "e724a6c419f7eacbe1864344471024c919676e69cb3f183d5c5d803166f55422",
+  "note": "odis-0.1 put U+FF01 before the emoji (code point order); RFC 8785 puts the emoji first"
+ },
+ {
+  "in": {
+   "x": [
+    0.1,
+    1e-07,
+    1e-06,
+    123456789012.5,
+    -2.5,
+    0,
+    -0.0,
+    1e+21,
+    1e+20,
+    5e-324,
+    1.7976931348623157e+308
+   ]
+  },
+  "canonical": "{\"x\":[0.1,1e-7,0.000001,123456789012.5,-2.5,0,0,1e+21,100000000000000000000,5e-324,1.7976931348623157e+308]}",
+  "sha256": "1ee2666b40934e17563ab950f27e3b073f56b3bfdcb0b942426fca09b10eda4e",
+  "note": "numbers as ECMAScript writes them: 1e-7 (not 1e-07), 1e+21, -0 as 0"
+ },
+ {
+  "in": {
+   "t": "line\nquote\" back\\ tab\t \u0001\u001f "
+  },
+  "canonical": "{\"t\":\"line\\nquote\\\" back\\\\ tab\\t \\u0001\\u001f \"}",
+  "sha256": "5a51d97582411d4f95011a86acbc8e3dfd2a753e2d0cda08b1740911027fb32d",
+  "note": "string escapes: only what JSON requires; U+007F and U+2028 as they are, controls as lowercase \\u00xx"
+ },
+ {
+  "in": {
+   "b": "Сфоткал — забыл ✓",
+   "a": [
+    1,
+    2.5,
+    {
+     "z": null,
+     "y": true
+    }
+   ],
+   "n": "9007199254740993",
+   "é": "⁣"
+  },
+  "canonical": "{\"a\":[1,2.5,{\"y\":true,\"z\":null}],\"b\":\"Сфоткал — забыл ✓\",\"n\":\"9007199254740993\",\"é\":\"⁣\"}",
+  "sha256": "e164de31806c475477a82bcf9af5b35a2887a1f0b81c31a7d078b3d553d040e0",
+  "note": "non-ASCII as is, nested keys sorted, a big integer as a string"
+ },
+ {
+  "in": [
+   56,
+   {
+    "d": true,
+    "10": null,
+    "1": []
+   }
+  ],
+  "canonical": "[56,{\"1\":[],\"10\":null,\"d\":true}]",
+  "sha256": "099601b171cafed97c333f8878d68e7f8c8f795412adb34b2fdcf0e7c7beac42",
+  "note": "keys are strings: \"10\" sorts before \"d\" and after \"1\""
+ }
+]
