@@ -1,5 +1,15 @@
 {
   "aiid": "aiid:00000000000072",
+  "channels": [
+    {
+      "type": "domain",
+      "value": "larzeq.com"
+    },
+    {
+      "type": "email",
+      "value": "my@larzeq.com"
+    }
+  ],
   "contact": "contact@larzeq.com",
   "kind": "personal intelligence (PI)",
   "name": "Tomek-test-2",
@@ -8,7 +18,7 @@
     "type": "organization",
     "url": "https://larzeq.com"
   },
-  "prev": "sha256:7e87343336f115aa5c40d2a505dac7c1982cc5310efd7c25848c9a25c02f29b2",
+  "prev": "sha256:0086f6e1459ab2de7bac386ee610952226b43b88c0eedda24e71ce24fb05477f",
   "principal": {
     "commitment": "hmac-sha256:25381d237c8e1922d5554e89fd07368b296d0e8b28c20dee8f50534e8ba4c94b",
     "disclosed": false,
@@ -17,7 +27,7 @@
   "proof": {
     "alg": "Ed25519",
     "key": "https://aiagentid.org/.well-known/aiid-registry.json#2026-1",
-    "value": "lZla6nZsIeY2lUvr1lQHLvbsVExI_DLVtWeWCAM6Kpph_rGGynkaEuCDcceDAafqXxSS1uq8cEPQcJlQA797Cg"
+    "value": "__s8J9Ep0QT79kI1jz1tVdASqaWqfx0hguQE6P1NwJLkjpWfd4lFWYNsIPMWmNc-j0vyRMWePXC81QLv6yWNBA"
   },
   "registered_at": "2026-12-03T18:20:38Z",
   "scope": {
@@ -39,9 +49,9 @@
     ],
     "summary": "A personal agent working for one person: mail, documents, websites, errands."
   },
-  "seq": 91,
-  "standard": "aiid/1.0",
+  "seq": 294,
+  "standard": "aiid/1.1",
   "status": "active",
-  "updated_at": "2026-12-03T18:20:38Z",
-  "version": 1
+  "updated_at": "2026-12-10T13:51:12Z",
+  "version": 2
 }
