@@ -18,7 +18,7 @@
     "type": "organization",
     "url": "https://larzeq.com"
   },
-  "prev": "sha256:8363ba826f454fea4b71c4139cdc65bb3401040cd37a67dc61b5f5c35166e7f3",
+  "prev": "sha256:6080600621c6f976e486293e500391a727a13dc728d64a525dce020e6615169b",
   "principal": {
     "commitment": "hmac-sha256:353f5d92f67109e9c40c55e60dc75a462b79f62c6e97ce56828b19fa43124283",
     "disclosed": false,
@@ -27,31 +27,31 @@
   "proof": {
     "alg": "Ed25519",
     "key": "https://aiagentid.org/.well-known/aiid-registry.json#2026-1",
-    "value": "C7eVE7WUeRwX9QMlNYgVsnbbwkhpGSyV_Er6LP9G8eJb8ScSNVGKFpqZsst9Ch9lcK7QP1EcRvm7YWzzTSz6Cw"
+    "value": "rXhtOjJ1pvllCEt4J41jVjjo0Q9ez91r4BRCrL2hNdFx2yxP38p81VDaJHDqCO-48Higurka_vu6eLOm39P6BQ"
   },
   "registered_at": "2026-12-04T12:30:46Z",
   "scope": {
     "conditions": [
       "works for one principal only",
-      "every action is recorded in a journal her principal can check",
-      "her principal takes all her data with one command"
+      "every action is recorded in a journal its principal can check",
+      "its principal takes all its data with one command"
     ],
     "may": [
-      "write and answer mail from her own address",
-      "read the documents her principal sends and answer them",
-      "use websites on her principal's behalf",
+      "write and answer mail from its own address",
+      "read the documents its principal sends and answer them",
+      "use websites on its principal's behalf",
       "keep errands, reminders and notes"
     ],
     "may_not": [
-      "send anything outward without her principal's yes",
+      "send anything outward without its principal's yes",
       "press the final button of a purchase or a payment",
-      "act for anyone but her principal"
+      "act for anyone but its principal"
     ],
     "summary": "A personal agent working for one person: mail, documents, websites, errands."
   },
-  "seq": 184,
+  "seq": 426,
   "standard": "aiid/1.1",
   "status": "active",
-  "updated_at": "2026-12-10T13:42:38Z",
-  "version": 2
+  "updated_at": "2026-12-12T22:21:23Z",
+  "version": 3
 }

@@ -18,7 +18,7 @@
     "type": "organization",
     "url": "https://larzeq.com"
   },
-  "prev": "sha256:fa66d79f8612818b2567cc0856b0a9f2e3fd4c79792e07fbde880496ecce5e15",
+  "prev": "sha256:def30ae7ab878601c208860c813ca9cb29ff7d13e05b3d2b383cd00befa80fd3",
   "principal": {
     "name": "Alexander Lebed",
     "type": "human"
@@ -26,32 +26,32 @@
   "proof": {
     "alg": "Ed25519",
     "key": "https://aiagentid.org/.well-known/aiid-registry.json#2026-1",
-    "value": "j-u40HeasaVpBbhhDA5jTxNOCrhzzIpCBitNZoUenjLOQGKEOtz5jr5kH33DuLYhIlXhZH7SpXZBsTSwZQKEAQ"
+    "value": "jbjoDiUwU16uOHxWtNnRpyaKRdrl950yvnyurCbFRET7VgZ3grkynK71UCPE9-eVIiY9eKEGeXz2_vRbfwB8AQ"
   },
   "registered_at": "2026-11-01T10:50:37Z",
   "scope": {
     "conditions": [
       "works for one principal only",
-      "every action is recorded in a journal her principal can check",
-      "her principal takes all her data with one command"
+      "every action is recorded in a journal its principal can check",
+      "its principal takes all its data with one command"
     ],
     "may": [
-      "write and answer mail from her own address",
-      "read the documents her principal sends and answer them",
-      "use websites on her principal's behalf",
+      "write and answer mail from its own address",
+      "read the documents its principal sends and answer them",
+      "use websites on its principal's behalf",
       "keep errands, reminders and notes",
-      "place phone calls in her principal's name, each after his yes"
+      "place phone calls in its principal's name, each after its principal's yes"
     ],
     "may_not": [
-      "send anything outward without her principal's yes",
+      "send anything outward without its principal's yes",
       "press the final button of a purchase or a payment",
-      "act for anyone but her principal"
+      "act for anyone but its principal"
     ],
     "summary": "A personal agent working for one person: mail, documents, websites, errands."
   },
-  "seq": 234,
+  "seq": 346,
   "standard": "aiid/1.1",
   "status": "active",
-  "updated_at": "2026-12-10T13:50:42Z",
-  "version": 2
+  "updated_at": "2026-12-12T22:20:38Z",
+  "version": 3
 }

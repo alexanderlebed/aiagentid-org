@@ -18,7 +18,7 @@
     "type": "organization",
     "url": "https://larzeq.com"
   },
-  "prev": "sha256:bb99caa647a879ae4cb0d95e2da8d6d51737bbb8ff864d0fa292d46a7804934a",
+  "prev": "sha256:668e584539ab2d2cec07319b1c4332c4da7962bd6f42152753c3ce868f01d9cb",
   "principal": {
     "commitment": "hmac-sha256:afa8ccd2d7c970d76f1110df9e6bcdd7b2425abefc4cc869c94dc9af74fb871f",
     "disclosed": false,
@@ -27,32 +27,32 @@
   "proof": {
     "alg": "Ed25519",
     "key": "https://aiagentid.org/.well-known/aiid-registry.json#2026-1",
-    "value": "_LE1FKM-nrC_iQM9Am96nDLDpnCpNrCehP4xxR5y3ovmYmIdzUZeEEvlVR2H-VWvVKWTIeuSHOZ0eNZ9guptDA"
+    "value": "2Qljs2Q-2n9aQwY5phm8PXwj2Hgow0HEPcJNfqOvD0Slc-NRr9pv5JTEgAPyqEp1SinzkHjq3Wi28YX_DstcCA"
   },
   "registered_at": "2026-11-10T12:00:38Z",
   "scope": {
     "conditions": [
       "works for one principal only",
-      "every action is recorded in a journal her principal can check",
-      "her principal takes all her data with one command"
+      "every action is recorded in a journal its principal can check",
+      "its principal takes all its data with one command"
     ],
     "may": [
-      "write and answer mail from her own address",
-      "read the documents her principal sends and answer them",
-      "use websites on her principal's behalf",
+      "write and answer mail from its own address",
+      "read the documents its principal sends and answer them",
+      "use websites on its principal's behalf",
       "keep errands, reminders and notes",
-      "place phone calls in her principal's name, each after his yes"
+      "place phone calls in its principal's name, each after its principal's yes"
     ],
     "may_not": [
-      "send anything outward without her principal's yes",
+      "send anything outward without its principal's yes",
       "press the final button of a purchase or a payment",
-      "act for anyone but her principal"
+      "act for anyone but its principal"
     ],
     "summary": "A personal agent working for one person: mail, documents, websites, errands."
   },
-  "seq": 248,
+  "seq": 360,
   "standard": "aiid/1.1",
   "status": "active",
-  "updated_at": "2026-12-10T13:50:48Z",
-  "version": 3
+  "updated_at": "2026-12-12T22:20:46Z",
+  "version": 4
 }
