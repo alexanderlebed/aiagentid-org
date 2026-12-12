@@ -1,0 +1,57 @@
+{
+  "aiid": "aiid:00000000000169",
+  "channels": [
+    {
+      "type": "domain",
+      "value": "larzeq.com"
+    },
+    {
+      "type": "email",
+      "value": "my@larzeq.com"
+    }
+  ],
+  "contact": "contact@larzeq.com",
+  "kind": "personal intelligence (PI)",
+  "name": "ZEQ",
+  "operator": {
+    "name": "LARZEQ",
+    "type": "organization",
+    "url": "https://larzeq.com"
+  },
+  "prev": "sha256:39e9d03564a1629585cd62f68d7220cca28dae7e3e1fe6ab4708ba1a21851e48",
+  "principal": {
+    "commitment": "hmac-sha256:af5d9ce62c18da07e86d955d061629a187cdef488c894f3f43752a8b7e0a8cb6",
+    "disclosed": false,
+    "type": "human"
+  },
+  "proof": {
+    "alg": "Ed25519",
+    "key": "https://aiagentid.org/.well-known/aiid-registry.json#2026-1",
+    "value": "pNhb3KBtHJvzsdTEk8vWdYjUdAL8XS6m5ngAMk3oOOcsIE4nscv_623SctKBv7lepmFdTjJgAhgkCwvtFvyGBg"
+  },
+  "registered_at": "2026-12-12T21:30:44Z",
+  "scope": {
+    "conditions": [
+      "works for one principal only",
+      "every action is recorded in a journal her principal can check",
+      "her principal takes all her data with one command"
+    ],
+    "may": [
+      "write and answer mail from her own address",
+      "read the documents her principal sends and answer them",
+      "use websites on her principal's behalf",
+      "keep errands, reminders and notes"
+    ],
+    "may_not": [
+      "send anything outward without her principal's yes",
+      "press the final button of a purchase or a payment",
+      "act for anyone but her principal"
+    ],
+    "summary": "A personal agent working for one person: mail, documents, websites, errands."
+  },
+  "seq": 323,
+  "standard": "aiid/1.1",
+  "status": "active",
+  "updated_at": "2026-12-12T21:30:44Z",
+  "version": 1
+}
