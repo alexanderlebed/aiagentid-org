@@ -4,8 +4,8 @@
   "registry": "https://aiagentid.org",
   "did": "did:web:aiagentid.org",
   "count": 176,
-  "entries": 330,
-  "head": "sha256:f6349cf25eeb8ada27a0867dc83c388dd030438fce7ab3caee006d8544b7555b",
+  "entries": 345,
+  "head": "sha256:def30ae7ab878601c208860c813ca9cb29ff7d13e05b3d2b383cd00befa80fd3",
   "keys": "https://aiagentid.org/.well-known/aiid-registry.json",
   "log": "https://aiagentid.org/registry/log.jsonl",
   "anchors": "https://aiagentid.org/registry/anchors.json",
@@ -1329,7 +1329,7 @@
       "did": "did:web:aiagentid.org:agent:00000000000147",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
-      "status": "active",
+      "status": "revoked",
       "registered_at": "2026-12-12T21:30:30Z",
       "url": "https://aiagentid.org/registry/v1/00000000000147.json"
     },
@@ -1338,7 +1338,7 @@
       "did": "did:web:aiagentid.org:agent:00000000000148",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
-      "status": "active",
+      "status": "revoked",
       "registered_at": "2026-12-12T21:30:30Z",
       "url": "https://aiagentid.org/registry/v1/00000000000148.json"
     },
@@ -1347,7 +1347,7 @@
       "did": "did:web:aiagentid.org:agent:00000000000149",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
-      "status": "active",
+      "status": "revoked",
       "registered_at": "2026-12-12T21:30:31Z",
       "url": "https://aiagentid.org/registry/v1/00000000000149.json"
     },
@@ -1356,7 +1356,7 @@
       "did": "did:web:aiagentid.org:agent:00000000000150",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
-      "status": "active",
+      "status": "revoked",
       "registered_at": "2026-12-12T21:30:31Z",
       "url": "https://aiagentid.org/registry/v1/00000000000150.json"
     },
@@ -1365,7 +1365,7 @@
       "did": "did:web:aiagentid.org:agent:00000000000151",
       "name": "Сириус",
       "kind": "personal intelligence (PI)",
-      "status": "active",
+      "status": "revoked",
       "registered_at": "2026-12-12T21:30:32Z",
       "url": "https://aiagentid.org/registry/v1/00000000000151.json"
     },
@@ -1374,7 +1374,7 @@
       "did": "did:web:aiagentid.org:agent:00000000000152",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
-      "status": "active",
+      "status": "revoked",
       "registered_at": "2026-12-12T21:30:32Z",
       "url": "https://aiagentid.org/registry/v1/00000000000152.json"
     },
@@ -1383,7 +1383,7 @@
       "did": "did:web:aiagentid.org:agent:00000000000153",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
-      "status": "active",
+      "status": "revoked",
       "registered_at": "2026-12-12T21:30:33Z",
       "url": "https://aiagentid.org/registry/v1/00000000000153.json"
     },
@@ -1392,7 +1392,7 @@
       "did": "did:web:aiagentid.org:agent:00000000000154",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
-      "status": "active",
+      "status": "revoked",
       "registered_at": "2026-12-12T21:30:33Z",
       "url": "https://aiagentid.org/registry/v1/00000000000154.json"
     },
@@ -1401,7 +1401,7 @@
       "did": "did:web:aiagentid.org:agent:00000000000155",
       "name": "Maya",
       "kind": "personal intelligence (PI)",
-      "status": "active",
+      "status": "revoked",
       "registered_at": "2026-12-12T21:30:34Z",
       "url": "https://aiagentid.org/registry/v1/00000000000155.json"
     },
@@ -1410,7 +1410,7 @@
       "did": "did:web:aiagentid.org:agent:00000000000156",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
-      "status": "active",
+      "status": "revoked",
       "registered_at": "2026-12-12T21:30:34Z",
       "url": "https://aiagentid.org/registry/v1/00000000000156.json"
     },
@@ -1419,7 +1419,7 @@
       "did": "did:web:aiagentid.org:agent:00000000000157",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
-      "status": "active",
+      "status": "revoked",
       "registered_at": "2026-12-12T21:30:35Z",
       "url": "https://aiagentid.org/registry/v1/00000000000157.json"
     },
@@ -1428,7 +1428,7 @@
       "did": "did:web:aiagentid.org:agent:00000000000158",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
-      "status": "active",
+      "status": "revoked",
       "registered_at": "2026-12-12T21:30:35Z",
       "url": "https://aiagentid.org/registry/v1/00000000000158.json"
     },
@@ -1437,7 +1437,7 @@
       "did": "did:web:aiagentid.org:agent:00000000000159",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
-      "status": "active",
+      "status": "revoked",
       "registered_at": "2026-12-12T21:30:36Z",
       "url": "https://aiagentid.org/registry/v1/00000000000159.json"
     },
@@ -1446,7 +1446,7 @@
       "did": "did:web:aiagentid.org:agent:00000000000160",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
-      "status": "active",
+      "status": "revoked",
       "registered_at": "2026-12-12T21:30:36Z",
       "url": "https://aiagentid.org/registry/v1/00000000000160.json"
     },
@@ -1455,7 +1455,7 @@
       "did": "did:web:aiagentid.org:agent:00000000000161",
       "name": "ZEQ",
       "kind": "personal intelligence (PI)",
-      "status": "active",
+      "status": "revoked",
       "registered_at": "2026-12-12T21:30:37Z",
       "url": "https://aiagentid.org/registry/v1/00000000000161.json"
     },

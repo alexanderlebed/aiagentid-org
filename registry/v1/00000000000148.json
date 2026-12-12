@@ -18,7 +18,7 @@
     "type": "organization",
     "url": "https://larzeq.com"
   },
-  "prev": "sha256:a63f7695365798a0339d91eac08c3fe51b18d802d9657264eb76a0c1c05837a7",
+  "prev": "sha256:0c4de27d03a3930670f05db576203762df32c145a5c010be6b2b2fe7cfdfe085",
   "principal": {
     "commitment": "hmac-sha256:82fb78297493d7261610a88082877d57c7db043a4a9af4b99bba219adfb440d3",
     "disclosed": false,
@@ -27,7 +27,7 @@
   "proof": {
     "alg": "Ed25519",
     "key": "https://aiagentid.org/.well-known/aiid-registry.json#2026-1",
-    "value": "__kcEpvClDaKKjBZ-HJdj2F7VodNHC_34N4JZ_CwRAWgtBYCg94G9bsopvM02sKMaZzM1DTlcfVfYGtjHw_-AQ"
+    "value": "b8-EiGBdzlUwZrpxdm0zyKCbs94j-SSJ7ObRAlT4ZfSZ1A8fkxv8oKJAPM7Pqtm4jW8l79UXWJIPAAI_6hhmAw"
   },
   "registered_at": "2026-12-12T21:30:30Z",
   "scope": {
@@ -49,9 +49,10 @@
     ],
     "summary": "A personal agent working for one person: mail, documents, websites, errands."
   },
-  "seq": 302,
+  "seq": 332,
   "standard": "aiid/1.1",
-  "status": "active",
-  "updated_at": "2026-12-12T21:30:30Z",
-  "version": 1
+  "status": "revoked",
+  "status_reason": "issued twice in error on 12 Dec 2026; this agent is aiid:00000000000163",
+  "updated_at": "2026-12-12T22:02:51Z",
+  "version": 2
 }
