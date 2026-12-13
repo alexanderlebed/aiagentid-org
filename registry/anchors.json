@@ -1745,7 +1745,8 @@
     "network": "Bitcoin",
     "via": "OpenTimestamps",
     "stamped_at": "2026-12-13T18:00:46Z",
-    "status": "pending"
+    "status": "bitcoin",
+    "block": 980011
   },
   {
     "entries": 525,
@@ -1755,7 +1756,8 @@
     "network": "Bitcoin",
     "via": "OpenTimestamps",
     "stamped_at": "2026-12-13T18:20:48Z",
-    "status": "pending"
+    "status": "bitcoin",
+    "block": 980011
   },
   {
     "entries": 528,
@@ -1775,6 +1777,16 @@
     "network": "Bitcoin",
     "via": "OpenTimestamps",
     "stamped_at": "2026-12-13T19:10:47Z",
+    "status": "pending"
+  },
+  {
+    "entries": 530,
+    "head": "sha256:c69cce66377098f581809ea0a509c0a3c4dbb9f299f8accfeb3c436bec127c16",
+    "text": "anchors/000530.txt",
+    "proof": "anchors/000530.txt.ots",
+    "network": "Bitcoin",
+    "via": "OpenTimestamps",
+    "stamped_at": "2026-12-13T19:20:48Z",
     "status": "pending"
   }
 ]
