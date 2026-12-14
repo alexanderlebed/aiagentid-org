@@ -1844,7 +1844,8 @@
     "network": "Bitcoin",
     "via": "OpenTimestamps",
     "stamped_at": "2026-12-14T05:10:48Z",
-    "status": "pending"
+    "status": "bitcoin",
+    "block": 980089
   },
   {
     "entries": 540,
