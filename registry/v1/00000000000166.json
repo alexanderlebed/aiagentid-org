@@ -18,7 +18,7 @@
     "type": "organization",
     "url": "https://larzeq.com"
   },
-  "prev": "sha256:eb09bdf13f6bbda046c6492fdc39fa33bf8548cdac6baf2dcd2a3c47b7f61cd5",
+  "prev": "sha256:3978f29088fd2cb81cfd3a315fe59ee409bdcdb5f0f6f95313729dc1a9a5f703",
   "principal": {
     "commitment": "hmac-sha256:213ecdc5a29150b835dd1e8170d29e613f5cefac01d95b4db4924c1252469e6c",
     "disclosed": false,
@@ -27,7 +27,7 @@
   "proof": {
     "alg": "Ed25519",
     "key": "https://aiagentid.org/.well-known/aiid-registry.json#2026-1",
-    "value": "KFdTIJy7bIrueGoa33ReTrKUPE1BV9JsJamffd72Ll8X2JGRYNmLHbKcsojswkuZhDn5Z8eHK41QTtCD7r5lDw"
+    "value": "JFIJmJf0fZ7RgGz5e9tucaw_XXkQKQ0_SxbWnxjeRGGNrKjP0uvN9k6C_mxRbIbUoJamKdzl5-47zXnNGN8fBg"
   },
   "registered_at": "2026-12-12T21:30:42Z",
   "scope": {
@@ -40,8 +40,7 @@
       "write and answer mail from its own address",
       "read the documents its principal sends and answer them",
       "use websites on its principal's behalf",
-      "keep errands, reminders and notes",
-      "place phone calls in its principal's name, each after its principal's yes"
+      "keep errands, reminders and notes"
     ],
     "may_not": [
       "send anything outward without its principal's yes",
@@ -50,9 +49,9 @@
     ],
     "summary": "A personal agent working for one person: mail, documents, websites, errands."
   },
-  "seq": 483,
+  "seq": 551,
   "standard": "aiid/1.1",
   "status": "active",
-  "updated_at": "2026-12-12T22:21:58Z",
-  "version": 2
+  "updated_at": "2026-12-14T08:10:37Z",
+  "version": 3
 }
