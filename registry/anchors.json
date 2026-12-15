@@ -2018,5 +2018,15 @@
     "via": "OpenTimestamps",
     "stamped_at": "2026-12-15T22:50:51Z",
     "status": "pending"
+  },
+  {
+    "entries": 564,
+    "head": "sha256:8f67c6d5f65deb288f119e61a9bd9550353f96b85f146d29cfbe84baf7a5017f",
+    "text": "anchors/000564.txt",
+    "proof": "anchors/000564.txt.ots",
+    "network": "Bitcoin",
+    "via": "OpenTimestamps",
+    "stamped_at": "2026-12-15T23:20:46Z",
+    "status": "pending"
   }
 ]
