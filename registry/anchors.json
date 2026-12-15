@@ -1998,5 +1998,15 @@
     "via": "OpenTimestamps",
     "stamped_at": "2026-12-15T22:00:45Z",
     "status": "pending"
+  },
+  {
+    "entries": 560,
+    "head": "sha256:7e1224bcb68743c65b6f34ee37dcfb0151041f46d521591be05291ef0f904d02",
+    "text": "anchors/000560.txt",
+    "proof": "anchors/000560.txt.ots",
+    "network": "Bitcoin",
+    "via": "OpenTimestamps",
+    "stamped_at": "2026-12-15T22:40:45Z",
+    "status": "pending"
   }
 ]

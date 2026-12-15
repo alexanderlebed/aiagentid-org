@@ -1,0 +1,1 @@
+aiagentid.org registry head (560 entries): sha256:7e1224bcb68743c65b6f34ee37dcfb0151041f46d521591be05291ef0f904d02
