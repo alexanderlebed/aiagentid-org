@@ -1987,7 +1987,8 @@
     "network": "Bitcoin",
     "via": "OpenTimestamps",
     "stamped_at": "2026-12-15T21:20:46Z",
-    "status": "pending"
+    "status": "bitcoin",
+    "block": 980330
   },
   {
     "entries": 558,
@@ -1997,7 +1998,8 @@
     "network": "Bitcoin",
     "via": "OpenTimestamps",
     "stamped_at": "2026-12-15T22:00:45Z",
-    "status": "pending"
+    "status": "bitcoin",
+    "block": 980330
   },
   {
     "entries": 560,
