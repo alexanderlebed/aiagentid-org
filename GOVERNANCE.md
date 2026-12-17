@@ -4,7 +4,7 @@
 
 - **Standard:** Agent ID 1.0, maintained by its author, Alexander Lebed. Changes are published as new versions; a published version is never edited.
 - **Registry:** aiagentid.org, operated from this public repository. Its signing key is listed at `/.well-known/aiid-registry.json`; keys are added, never removed.
-- **Operator of the first agents:** LARZEQ, the author's company, registers its own agents through the same public process and the same rules as anyone else.
+- **Operator of the first agents:** ZEQ AI S.L., the author's company, registers its own agents through the same public process and the same rules as anyone else.
 
 ## What keeps the registry honest
 

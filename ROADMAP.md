@@ -7,7 +7,7 @@ Where Agent ID stands, and what comes next. Nothing below is promised by a date.
 - One-page standard: identifier, record, signature, log, status, attribution, private principals, self-declared records, how an agent presents its ID.
 - A public registry at aiagentid.org: signed records, an append-only log, the head anchored in Bitcoin.
 - Verification by anyone, in the browser or with one open script (`tools/aiid.py`).
-- The first platform registering its agents automatically (LARZEQ).
+- The first platform registering its agents automatically (ZEQ AI S.L.).
 
 ## Done — Standard 1.1 (December 2026)
 
@@ -18,7 +18,7 @@ Where Agent ID stands, and what comes next. Nothing below is promised by a date.
 
 ## Next
 
-1. **Records that use `channels` and `keys`**, starting with LARZEQ's agents, and agents that sign their mail and HTTP requests.
+1. **Records that use `channels` and `keys`**, starting with ZEQ AI S.L.'s agents, and agents that sign their mail and HTTP requests.
 2. **A secured Verifiable Credential** (Data Integrity `eddsa-jcs-2022`), signed by the registry key when a record is issued.
 3. **A tree log with witnesses** (C2SP checkpoints), when the log grows or a second registry joins.
 4. **Confirming the principal with an EUDI wallet**, once wallets are in people's hands.
