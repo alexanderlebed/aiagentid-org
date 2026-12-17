@@ -10,15 +10,15 @@
       "value": "my@larzeq.com"
     }
   ],
-  "contact": "contact@larzeq.com",
+  "contact": "hello@zeq.mobi",
   "kind": "personal companion agent",
   "name": "Morpheus",
   "operator": {
-    "name": "LARZEQ",
+    "name": "ZEQ AI S.L.",
     "type": "organization",
-    "url": "https://larzeq.com"
+    "url": "https://zeq.mobi"
   },
-  "prev": "sha256:61e22f76f64f738c119edd3e1d34fad7dbb2790fa768441b44746e319b023850",
+  "prev": "sha256:a1aa5469d4d0b3a2c8686e3139c36064f950d46de312ed4782aa3cf43a7b96c5",
   "principal": {
     "commitment": "hmac-sha256:1950f7663289f5d4d9c9db36bf8c30119da81ae9fab14871ba8b525da4f77313",
     "disclosed": false,
@@ -27,7 +27,7 @@
   "proof": {
     "alg": "Ed25519",
     "key": "https://aiagentid.org/.well-known/aiid-registry.json#2026-1",
-    "value": "EAJHx21P_9gdo8tTlO1UAyJX_9v6yzDw-TqznbWWgmSC2SkCCVjKDEHhkOByEdUcf-yapcuQXWZnGl7EbWu5CQ"
+    "value": "cHo1v8hg9ASHA44xymS__apQtABtrgag6NZ7dzFIVBSEhnXlAb3i3abutbMPXg9a-Zvi534kINnxS3xiFSczAw"
   },
   "registered_at": "2026-10-31T13:52:19Z",
   "scope": {
@@ -45,9 +45,9 @@
     ],
     "summary": "A personal companion agent of one person: a friend and mentor who also helps with that person's work."
   },
-  "seq": 494,
+  "seq": 792,
   "standard": "aiid/1.1",
   "status": "active",
-  "updated_at": "2026-12-12T22:22:06Z",
-  "version": 3
+  "updated_at": "2026-12-17T22:43:41Z",
+  "version": 4
 }

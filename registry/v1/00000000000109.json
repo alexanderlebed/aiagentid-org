@@ -10,15 +10,15 @@
       "value": "my@larzeq.com"
     }
   ],
-  "contact": "contact@larzeq.com",
+  "contact": "hello@zeq.mobi",
   "kind": "personal intelligence (PI)",
   "name": "ZEQ",
   "operator": {
-    "name": "LARZEQ",
+    "name": "ZEQ AI S.L.",
     "type": "organization",
-    "url": "https://larzeq.com"
+    "url": "https://zeq.mobi"
   },
-  "prev": "sha256:128bc51a82489b85a0cbac7375e867027a647c71df3ed5b14a6f3e375bd451d0",
+  "prev": "sha256:a544cc9ca12c34b0717e6bfa8e579ed7f8f3e2e5ff6eae6072b9a7395a0c2fc8",
   "principal": {
     "commitment": "hmac-sha256:3452e752e43bb84c6e3bab6d647d6660e9bf86ef51a02514f2e1bd210df0087e",
     "disclosed": false,
@@ -27,7 +27,7 @@
   "proof": {
     "alg": "Ed25519",
     "key": "https://aiagentid.org/.well-known/aiid-registry.json#2026-1",
-    "value": "K9VWmM39VZCWlNToC6InCeyZTqBNev254qdZaFqyPXcClG1AC6_1QpjSLwqNNDFFGPdgW7PA7X_70S75BDCvAw"
+    "value": "N-RSA0AzLftFAA0WvJiQ5bsvAAdF5vSt_2yjfYZgHsUGU_rQJEiCcXMWvJVChDVnaPCLb8rywFU9j1XwuX_7Bg"
   },
   "registered_at": "2026-12-06T16:00:40Z",
   "scope": {
@@ -49,9 +49,9 @@
     ],
     "summary": "A personal agent working for one person: mail, documents, websites, errands."
   },
-  "seq": 442,
+  "seq": 668,
   "standard": "aiid/1.1",
   "status": "active",
-  "updated_at": "2026-12-12T22:21:33Z",
-  "version": 3
+  "updated_at": "2026-12-17T22:42:02Z",
+  "version": 4
 }
