@@ -3,11 +3,11 @@
   "channels": [
     {
       "type": "domain",
-      "value": "larzeq.com"
+      "value": "zeq.mobi"
     },
     {
       "type": "email",
-      "value": "my@larzeq.com"
+      "value": "9834718@zeq.mobi"
     }
   ],
   "contact": "hello@zeq.mobi",
@@ -18,7 +18,7 @@
     "type": "organization",
     "url": "https://zeq.mobi"
   },
-  "prev": "sha256:174fd850472753b2de63eb3f8aa4b442ba0321017ec5e9855d9f849ddd284f9b",
+  "prev": "sha256:a9276c8775d8e24d3e1371efca227287bd20151375c66bdf097c58da915d0503",
   "principal": {
     "name": "Alexander Lebed",
     "type": "human"
@@ -26,7 +26,7 @@
   "proof": {
     "alg": "Ed25519",
     "key": "https://aiagentid.org/.well-known/aiid-registry.json#2026-1",
-    "value": "2sKlglkPdZ45TSiKSpsxt20xy4OT_h6LwmohpZnyh302s8u-E3teqvEcVJrGpx2q73-U8fRvPuuP29zTJhM1CA"
+    "value": "lD--fKQh_1OAT72zwTcGaSCroFcLFOdk_prYPeMuEvn-YTt1v6yHPdAlVdNbXSNdkYPs27F8wwe-QH-AKdjcBw"
   },
   "registered_at": "2026-11-01T10:50:37Z",
   "scope": {
@@ -49,9 +49,9 @@
     ],
     "summary": "A personal agent working for one person: mail, documents, websites, errands."
   },
-  "seq": 572,
+  "seq": 800,
   "standard": "aiid/1.1",
   "status": "active",
-  "updated_at": "2026-12-17T22:40:43Z",
-  "version": 4
+  "updated_at": "2026-12-18T08:30:40Z",
+  "version": 5
 }

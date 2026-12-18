@@ -3,11 +3,11 @@
   "channels": [
     {
       "type": "domain",
-      "value": "larzeq.com"
+      "value": "zeq.mobi"
     },
     {
       "type": "email",
-      "value": "my@larzeq.com"
+      "value": "8028026@zeq.mobi"
     }
   ],
   "contact": "hello@zeq.mobi",
@@ -18,7 +18,7 @@
     "type": "organization",
     "url": "https://zeq.mobi"
   },
-  "prev": "sha256:dc6b96897f7a4670610645363b677a51c18d2fac1013e5e90a367b96328cddfa",
+  "prev": "sha256:72f364c4eb2d58851f01085bea22953f2335af5a412db6634d00ec57af93f8c3",
   "principal": {
     "commitment": "hmac-sha256:a618470379916e53570105e8325e03af9ea102f3b14d055ae2cd36adb1ba7fdb",
     "disclosed": false,
@@ -27,7 +27,7 @@
   "proof": {
     "alg": "Ed25519",
     "key": "https://aiagentid.org/.well-known/aiid-registry.json#2026-1",
-    "value": "FvAtcFSEmXY4fPMRwlBwM4uwPjzhzxekRHSKHhJM2l8gW91jcGKC0C9ZwCWaw9uVxGSsfR2hcTNZFpq1wQSHDQ"
+    "value": "eAaedeerbsqod10nuX5HLNVXV_Xbg9pbAjCXb1Ktf1ZBbFkO-qybtP2iQ5DvdvdZ3FoKice3ugJS70VKW23VBQ"
   },
   "registered_at": "2026-12-07T16:30:39Z",
   "scope": {
@@ -50,9 +50,9 @@
     ],
     "summary": "A personal agent working for one person: mail, documents, websites, errands."
   },
-  "seq": 686,
+  "seq": 914,
   "standard": "aiid/1.1",
   "status": "active",
-  "updated_at": "2026-12-17T22:42:16Z",
-  "version": 5
+  "updated_at": "2026-12-18T08:32:24Z",
+  "version": 6
 }
