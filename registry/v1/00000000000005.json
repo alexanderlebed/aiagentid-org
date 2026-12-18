@@ -8,9 +8,17 @@
     {
       "type": "email",
       "value": "chantarelle@larzeq.com"
+    },
+    {
+      "type": "domain",
+      "value": "zeq.mobi"
+    },
+    {
+      "type": "email",
+      "value": "1@zeq.mobi"
     }
   ],
-  "contact": "hello@zeq.mobi",
+  "contact": "1@zeq.mobi",
   "kind": "personal agent",
   "name": "Chantarelle",
   "operator": {
@@ -18,7 +26,7 @@
     "type": "organization",
     "url": "https://zeq.mobi"
   },
-  "prev": "sha256:7933e45d3c4895563757ad4b31590d8cacd386ee70b525caac4314dface92a4e",
+  "prev": "sha256:4eca2221792450bbfcf6609ce9a2836af978d96557283b40728ddd3681d16d01",
   "principal": {
     "name": "Alexander Lebed",
     "type": "human"
@@ -26,7 +34,7 @@
   "proof": {
     "alg": "Ed25519",
     "key": "https://aiagentid.org/.well-known/aiid-registry.json#2026-1",
-    "value": "A_ctWMzlDOX5iUcfhQLpkLq6y1B5B-V5X0oEoQiNZ4Q4s1aHZBGqshj3rQZITTc3P30CTUWhnyqxGpVUkOe1Dg"
+    "value": "xzgPgmj3tGCGSqg3P1x_4oKTaTVH36PkmJsvKSBc65lCvejddhtqOqD6-PH760pOjCdFF4T_KvNGQ9jJmv_8Bw"
   },
   "registered_at": "2026-10-31T13:46:35Z",
   "scope": {
@@ -49,9 +57,9 @@
     ],
     "summary": "Personal agent of Alexander Lebed: mail, calls, calendar, documents, websites and errands."
   },
-  "seq": 793,
+  "seq": 1020,
   "standard": "aiid/1.1",
   "status": "active",
-  "updated_at": "2026-12-17T22:43:42Z",
-  "version": 4
+  "updated_at": "2026-12-18T10:10:38Z",
+  "version": 5
 }
