@@ -2119,7 +2119,8 @@
     "network": "Bitcoin",
     "via": "OpenTimestamps",
     "stamped_at": "2026-12-17T22:43:50Z",
-    "status": "pending"
+    "status": "bitcoin",
+    "block": 980604
   },
   {
     "entries": 799,
@@ -2129,6 +2130,7 @@
     "network": "Bitcoin",
     "via": "OpenTimestamps",
     "stamped_at": "2026-12-17T22:50:46Z",
-    "status": "pending"
+    "status": "bitcoin",
+    "block": 980604
   }
 ]
