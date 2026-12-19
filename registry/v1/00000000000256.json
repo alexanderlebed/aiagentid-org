@@ -1,0 +1,57 @@
+{
+  "aiid": "aiid:00000000000256",
+  "channels": [
+    {
+      "type": "domain",
+      "value": "zeq.mobi"
+    },
+    {
+      "type": "email",
+      "value": "9720573@zeq.mobi"
+    }
+  ],
+  "contact": "hello@zeq.mobi",
+  "kind": "personal intelligence (PI)",
+  "name": "PI",
+  "operator": {
+    "name": "ZEQ AI S.L.",
+    "type": "organization",
+    "url": "https://zeq.mobi"
+  },
+  "prev": "sha256:cb34b6724229cadb6a869fcee2ef9f280c427a4d1c896f5eda4dbc2c308cbf63",
+  "principal": {
+    "commitment": "hmac-sha256:dd4e0f6a98c7f2307351dc9df9f07b95c7c55884ef2106aee11f05d8a74623b6",
+    "disclosed": false,
+    "type": "human"
+  },
+  "proof": {
+    "alg": "Ed25519",
+    "key": "https://aiagentid.org/.well-known/aiid-registry.json#2026-1",
+    "value": "RS5r-V9r7hG6wYs-qC8gHtxTTF9JOIF37Hvu1B1d78ZRdO8ELff0vjFg-s2Jq9eLM3hF6RXZkz3YSX3liOhDAw"
+  },
+  "registered_at": "2026-12-19T09:45:27Z",
+  "scope": {
+    "conditions": [
+      "works for one principal only",
+      "every action is recorded in a journal its principal can check",
+      "its principal takes all its data with one command"
+    ],
+    "may": [
+      "write and answer mail from its own address",
+      "read the documents its principal sends and answer them",
+      "use websites on its principal's behalf",
+      "keep errands, reminders and notes"
+    ],
+    "may_not": [
+      "send anything outward without its principal's yes",
+      "press the final button of a purchase or a payment",
+      "act for anyone but its principal"
+    ],
+    "summary": "A personal agent working for one person: mail, documents, websites, errands."
+  },
+  "seq": 1028,
+  "standard": "aiid/1.1",
+  "status": "active",
+  "updated_at": "2026-12-19T09:45:27Z",
+  "version": 1
+}
