@@ -12,13 +12,13 @@
   ],
   "contact": "hello@zeq.mobi",
   "kind": "personal intelligence (PI)",
-  "name": "PI",
+  "name": "Aria",
   "operator": {
     "name": "ZEQ AI S.L.",
     "type": "organization",
     "url": "https://zeq.mobi"
   },
-  "prev": "sha256:7f9e8e3c732bf4d6451456afbfc6022bf5f455a61e7bf88cfe868f4fc17d925b",
+  "prev": "sha256:0bf1fa2877fbcdb515ff35e9d29e6e62fc3b6ef4adecd2dff3a49ca8d9c851af",
   "principal": {
     "commitment": "hmac-sha256:7ebe2f839874d21789dcc3d432736ebac84cc732bce334319a779b28c6d88edd",
     "disclosed": false,
@@ -27,7 +27,7 @@
   "proof": {
     "alg": "Ed25519",
     "key": "https://aiagentid.org/.well-known/aiid-registry.json#2026-1",
-    "value": "HgWAUHG_gRb51mK51MhYF8c3z9rhkpHdYUPDLPk2KsVVS6N5ql-xg2lZQAbhuNDKuswP-uL3_n7Jl3etgZtOAA"
+    "value": "XqYD0DTSZxW-nzYXA-f9FH3x6eolpVNs2FVwvigW08kWuCvlPVMIDnv5wW5G4gja5H4lPOjXITxoAzN6Riy-CA"
   },
   "registered_at": "2026-12-21T10:55:25Z",
   "scope": {
@@ -49,9 +49,9 @@
     ],
     "summary": "A personal agent working for one person: mail, documents, websites, errands."
   },
-  "seq": 1039,
+  "seq": 1040,
   "standard": "aiid/1.1",
   "status": "active",
-  "updated_at": "2026-12-21T10:55:25Z",
-  "version": 1
+  "updated_at": "2026-12-21T11:10:38Z",
+  "version": 2
 }
