@@ -18,7 +18,7 @@
     "type": "organization",
     "url": "https://zeq.mobi"
   },
-  "prev": "sha256:91234a0130911586e7a4494d1d4b779c9c68c2135e6fba5d431546a8d77196a6",
+  "prev": "sha256:770a5ad3f7cb6fc67b32180b3d827abecab276c466983c4dee4dfedc68a2e16d",
   "principal": {
     "commitment": "hmac-sha256:19fbae611d2ce90fb6562f81fe2781ab1edbd85df2ddef11b3de5e553a552467",
     "disclosed": false,
@@ -27,7 +27,7 @@
   "proof": {
     "alg": "Ed25519",
     "key": "https://aiagentid.org/.well-known/aiid-registry.json#2026-1",
-    "value": "Qkl8m5w999xHAWwxUnIVPuwuS-lUwyPUgB1T522isKKzVBJWCTDSlMRf4WFHaUh5_lVUufG2eMi1g9qAN_SmAg"
+    "value": "cJ368dcc6lsJnr2gJ1oROVjM46GMcwyGtjoEaptLUb3Lj2vSPvWRifks3F8LLUDYcRayFbNHabx-irzNXBr0CA"
   },
   "registered_at": "2026-12-27T14:34:28Z",
   "scope": {
@@ -40,7 +40,8 @@
       "write and answer mail from its own address",
       "read the documents its principal sends and answer them",
       "use websites on its principal's behalf",
-      "keep errands, reminders and notes"
+      "keep errands, reminders and notes",
+      "place phone calls in its principal's name, each after its principal's yes"
     ],
     "may_not": [
       "send anything outward without its principal's yes",
@@ -49,9 +50,9 @@
     ],
     "summary": "A personal agent working for one person: mail, documents, websites, errands."
   },
-  "seq": 1060,
+  "seq": 1061,
   "standard": "aiid/1.1",
   "status": "active",
-  "updated_at": "2026-12-27T14:34:28Z",
-  "version": 1
+  "updated_at": "2026-12-27T15:30:47Z",
+  "version": 2
 }
