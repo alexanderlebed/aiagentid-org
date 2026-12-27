@@ -3,9 +3,9 @@
   "spec": "aiid/1.1",
   "registry": "https://aiagentid.org",
   "did": "did:web:aiagentid.org",
-  "count": 284,
-  "entries": 1058,
-  "head": "sha256:6d437569f814050a32d2cb8eb20c8eacf662da2bfba26d5279b45c65ffd54fc7",
+  "count": 285,
+  "entries": 1059,
+  "head": "sha256:91234a0130911586e7a4494d1d4b779c9c68c2135e6fba5d431546a8d77196a6",
   "keys": "https://aiagentid.org/.well-known/aiid-registry.json",
   "log": "https://aiagentid.org/registry/log.jsonl",
   "anchors": "https://aiagentid.org/registry/anchors.json",
@@ -2565,6 +2565,15 @@
       "status": "active",
       "registered_at": "2026-12-27T07:11:27Z",
       "url": "https://aiagentid.org/registry/v1/00000000000284.json"
+    },
+    {
+      "aiid": "aiid:00000000000285",
+      "did": "did:web:aiagentid.org:agent:00000000000285",
+      "name": "PI",
+      "kind": "personal intelligence (PI)",
+      "status": "active",
+      "registered_at": "2026-12-27T12:27:26Z",
+      "url": "https://aiagentid.org/registry/v1/00000000000285.json"
     }
   ]
 }
